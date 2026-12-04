@@ -2,177 +2,245 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Малта бинго</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020a04">
+<title>МАЛТА БИНГО // terminal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Press+Start+2P&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: празнична, приятелска, като игра в колата на път
-   IDEA: бинго картон, боядисан като лузу, цветната малтийска лодка
-   PICTURE: самият картон 5×5 с колони М-А-Л-Т-А и малтийски кръст в центъра
-   COLOUR and TYPE: средиземноморско синьо, варовик, червено от флага, жълто от лодките; Unbounded + Manrope
-   LAYOUT: картон отляво, таймер и класиране отдясно; под 860px един под друг */
-:root{color-scheme:light dark;--bg:light-dark(#0d4f92,#061629);--bg2:light-dark(#0a3f76,#0c2342);--ink:#fff7e6;--mute:light-dark(#d3e3f5,#9fb4cc);--lime:light-dark(#f6e8c6,#e6d4a8);--tink:#1d2733;--red:#cf142b;--yel:#f6c431;--line:light-dark(rgba(255,255,255,.24),rgba(255,255,255,.14))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: хакерски терминал, игриво и бързо
+   IDEA: бингото е „система“, в която всеки се логва и „хаква“ Малта квадрат по квадрат
+   PICTURE: картонът 5×5 като панел в терминал, с падащ матричен код отзад
+   COLOUR and TYPE: черно-зелено, неоново зелено, циан за общите задачи, червено за тревоги; JetBrains Mono, Press Start 2P, Ubuntu Mono
+   LAYOUT: входът е отделен екран; вътре полетите горе, картонът, после таймер и класиране; на широк екран в две колони */
+:root{color-scheme:dark;--bg:#020a04;--pan:rgba(3,20,9,.86);--ink:#c9ffd9;--neo:#00ff6a;--dim:#1c6b37;--mute:#6fbf8a;--cy:#00e5ff;--red:#ff3355;--line:rgba(0,255,106,.28);--glow:0 0 6px rgba(0,255,106,.7),0 0 18px rgba(0,255,106,.35)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.band{padding:clamp(16px,3vw,40px) max(4vw,12px)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-bottom:0}
-h1{font:800 clamp(28px,4.4vw,46px)/1.05 Unbounded,sans-serif;margin:0;flex:1 1 auto;text-wrap:balance}
-h1 small{display:block;font:600 15px/1.4 Manrope,sans-serif;color:var(--mute);margin-top:6px}
-h2{font:600 18px/1.2 Unbounded,sans-serif;margin:0 0 12px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:700}
-.chip.adm{background:var(--yel);color:#1d2733;border-color:transparent}
-.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
-.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:1240px;margin:0 auto;align-items:start}
-@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
-.tabs button{flex:none;min-height:40px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--tink)}
-.tabs .n{font-weight:500;opacity:.75}
-.boat{background:var(--yel);border-radius:18px;padding:clamp(6px,1.2vw,12px);box-shadow:0 0 0 4px var(--red),0 18px 40px rgba(0,0,0,.35)}
-.hd,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.8vw,8px)}
-.hd span{font:800 clamp(18px,3vw,30px)/1.3 Unbounded,sans-serif;color:var(--red);text-align:center;padding-bottom:4px}
-.t{position:relative;min-height:clamp(74px,13vw,118px);border:0;border-radius:10px;background:var(--lime);color:var(--tink);font:600 13px/1.22 Manrope,sans-serif;padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;hyphens:auto;transition:transform .12s}
-.t:active{transform:scale(.96)}
-.t.c::before{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:#0d4f92}
-.t.d{background:var(--red);color:#fff}
-.t.d::after{content:"✓";position:absolute;top:2px;right:6px;font:800 15px Unbounded,sans-serif;color:var(--yel)}
-.t.d.c::before{background:#fff}
-.t.w{box-shadow:inset 0 0 0 3px #0d4f92}
-.t.f{background:#fff;color:var(--red);flex-direction:column;gap:2px;font-weight:800}
-.t.f svg{width:44%;max-width:46px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip;min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.9;transition:opacity .8s}
+body.inapp #rain{opacity:.13}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:flk 6s infinite steps(1)}
+@keyframes flk{0%,96%,100%{opacity:1}97%{opacity:.75}98%{opacity:.95}}
+.screen{position:relative;z-index:1}
+
+/* ---------- вход ---------- */
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(env(safe-area-inset-top),20px) 16px max(env(safe-area-inset-bottom),20px)}
+.term{width:min(460px,100%);background:rgba(1,12,5,.9);border:1px solid var(--line);border-radius:12px;box-shadow:var(--glow),inset 0 0 40px rgba(0,255,106,.06);overflow:hidden}
+.tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.tbar i{width:10px;height:10px;border-radius:50%;background:#1d3b27}.tbar i:first-child{background:var(--red)}.tbar i:nth-child(2){background:#ffcc33}.tbar i:nth-child(3){background:var(--neo)}
+.tbar span{margin-left:auto}
+.tin{padding:20px 18px 22px}
+.boot{margin:0 0 16px;font:13px/1.55 "JetBrains Mono",monospace;color:var(--mute);white-space:pre-wrap;min-height:6.2em}
+.boot b{color:var(--neo);font-weight:700}
+.cur::after{content:"█";color:var(--neo);animation:bl 1s steps(1) infinite;margin-left:2px}
+@keyframes bl{50%{opacity:0}}
+.glitch{position:relative;font:400 clamp(22px,7vw,34px)/1.25 "Press Start 2P",monospace;color:var(--neo);text-shadow:var(--glow);margin:0 0 6px;letter-spacing:1px}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.glitch::before{color:var(--cy);transform:translate(2px,0);clip-path:inset(0 0 60% 0);animation:g1 2.6s infinite steps(1);opacity:.8}
+.glitch::after{color:var(--red);transform:translate(-2px,0);clip-path:inset(55% 0 0 0);animation:g2 3.1s infinite steps(1);opacity:.8}
+@keyframes g1{0%,88%,100%{transform:none;opacity:0}89%{transform:translate(3px,-1px);opacity:.9}92%{transform:translate(-3px,1px)}95%{transform:translate(2px,0);opacity:.8}}
+@keyframes g2{0%,80%,100%{transform:none;opacity:0}81%{transform:translate(-4px,1px);opacity:.9}85%{transform:translate(3px,0)}88%{opacity:0}}
+.lsub{color:var(--mute);font-size:13px;margin:0 0 18px}
+.lg{display:grid;gap:12px}
+.fld{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.45);padding:0 12px;transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:var(--neo);box-shadow:var(--glow)}
+.fld span{color:var(--neo);font-weight:700;white-space:nowrap;font-size:14px}
+.fld input{flex:1;min-height:50px;border:0;background:transparent;color:var(--ink);font:500 17px "JetBrains Mono",monospace;outline:none;caret-color:var(--neo)}
+.fld input::placeholder{color:#2f6a44}
+.err{margin:0;min-height:1.4em;color:var(--red);font-weight:700;font-size:14px;text-shadow:0 0 8px rgba(255,51,85,.6)}
+.go{min-height:52px;border:1px solid var(--neo);border-radius:8px;background:transparent;color:var(--neo);font:400 13px "Press Start 2P",monospace;letter-spacing:1px;text-shadow:var(--glow);box-shadow:inset 0 0 0 0 var(--neo);transition:box-shadow .25s,color .25s}
+.go:hover,.go:active{box-shadow:inset 0 0 0 40px var(--neo);color:#021006;text-shadow:none}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.grant{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.82);pointer-events:none}
+.grant b{font:400 clamp(18px,6vw,36px)/1.4 "Press Start 2P",monospace;color:var(--neo);text-shadow:var(--glow);text-align:center;padding:0 16px;animation:gr .9s steps(6)}
+@keyframes gr{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+
+/* ---------- приложението ---------- */
+#app{padding-bottom:max(env(safe-area-inset-bottom),24px)}
+.fly{border-bottom:1px solid var(--line);background:rgba(0,30,12,.9);padding:max(env(safe-area-inset-top),10px) 14px 10px;position:relative;overflow:hidden}
+.fly::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(0,255,106,.12),transparent);animation:sweep 5s linear infinite}
+@keyframes sweep{to{left:130%}}
+.fw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;position:relative;z-index:1}
+.fc{display:grid;gap:1px}
+.fd{font-size:11px;color:var(--mute)}
+.fd b{color:var(--cy);font-weight:700}
+.fh{font:800 clamp(17px,5vw,24px)/1.15 "JetBrains Mono",monospace;color:var(--neo);text-shadow:var(--glow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fs{font-size:12px;color:var(--ink);white-space:nowrap}
+.fn{grid-column:1/-1;font-size:11px;color:var(--mute)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 12px 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.top .glitch{flex:1 1 auto;margin:0;font-size:clamp(18px,5.4vw,30px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.55);color:var(--ink);font-weight:700;font-size:13px}
+.chip.adm{border-color:var(--cy);color:var(--cy);box-shadow:0 0 10px rgba(0,229,255,.35)}
+.chip .out{color:var(--mute);font-weight:400}
+.dot{width:10px;height:10px;border-radius:2px;flex:none;display:inline-block;box-shadow:0 0 6px currentColor}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:880px){.main{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:38px;padding:4px 11px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--neo);color:#021006;border-color:var(--neo);box-shadow:var(--glow)}
+.tabs button[aria-pressed=true] .dot{box-shadow:none}
+.tabs .n{font-weight:400;opacity:.75}
+.board{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 30px rgba(0,255,106,.12)}
+.bh{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute);margin:0 2px 8px}
+.bh b{color:var(--neo)}
+.hd,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.hd span{font:400 clamp(13px,3.4vw,20px)/1.6 "Press Start 2P",monospace;color:var(--neo);text-align:center;text-shadow:var(--glow)}
+.t{position:relative;min-height:clamp(78px,15vw,112px);border:1px solid rgba(0,255,106,.22);border-radius:6px;background:rgba(0,20,8,.85);color:var(--ink);font:400 13px/1.18 "Ubuntu Mono",monospace;padding:12px 4px 6px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;transition:transform .1s,border-color .2s;overflow:hidden}
+.t:not([disabled]):hover{border-color:var(--neo)}
+.t:active{transform:scale(.95)}
+.t.c::before{content:"";position:absolute;top:5px;left:5px;width:6px;height:6px;background:var(--cy);box-shadow:0 0 6px var(--cy)}
+.t.d{background:var(--neo);color:#021006;font-weight:700;border-color:var(--neo);box-shadow:0 0 12px rgba(0,255,106,.55)}
+.t.d::after{content:"✓";position:absolute;top:2px;right:5px;font:800 12px "JetBrains Mono",monospace;color:#021006}
+.t.d.c::before{background:#021006;box-shadow:none}
+.t.w{animation:pul 1.6s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 0 22px rgba(0,255,106,.95),0 0 4px #fff}}
+.t.hit{animation:hit .45s steps(5)}
+@keyframes hit{0%{filter:invert(1)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px);filter:hue-rotate(90deg)}100%{transform:none;filter:none}}
+.t.f{background:#000;border-color:var(--neo);color:var(--neo);flex-direction:column;gap:3px;font-weight:700;font-size:11.5px;padding:6px 3px}
+.t.f svg{width:40%;max-width:40px;filter:drop-shadow(0 0 6px var(--neo))}
 .t[disabled]{cursor:default}
 .t[disabled]:active{transform:none}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:12px;color:var(--mute);font-size:14px}
-.meta b{color:var(--ink)}
-.side{display:grid;gap:18px}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
-.ph{font-weight:700;color:var(--yel);font-size:15px}
-.cd{font:800 clamp(34px,5.5vw,54px)/1.05 Unbounded,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px;white-space:nowrap}
-.sub{color:var(--mute);font-size:14px}
-.bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.15);margin:16px 0 6px;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--yel),var(--red));border-radius:99px}
-.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.lb{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.lb button{width:100%;display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left}
-.lb button:hover{background:rgba(255,255,255,.07)}
-.lb .r{font:800 14px Unbounded,sans-serif;color:var(--mute);text-align:right}
-.lb .nm{font-weight:700}
-.lb .pb{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:4px;overflow:hidden}
-.lb .pb i{display:block;height:100%;background:var(--yel)}
-.lb .sc{font-size:14px;white-space:nowrap;text-align:right}
-.lb .sc b{color:var(--yel)}
-.fl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.fl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
-.fl .d{font:600 15px Unbounded,sans-serif;grid-row:span 2;color:var(--yel);white-space:nowrap}
-.fl .h{font-weight:800;white-space:nowrap}
-.fl .s{color:var(--mute);font-size:13px}
-.fly{background:var(--red);color:#fff;padding:12px max(4vw,12px)}
-.fw{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
-.fc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.fd{font:600 14px Unbounded,sans-serif;color:var(--yel);white-space:nowrap}
-.fh{font:800 clamp(20px,3vw,26px)/1.1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.fs{font-weight:700;font-size:15px;white-space:nowrap}
-.fn{font-size:13px;opacity:.9;flex:1 1 220px;text-align:right}
-@media(max-width:600px){.fn{text-align:left}}
-.lg{display:grid;gap:12px;margin-top:16px;max-width:380px}
-.lg label{font-weight:700;font-size:14px;display:grid;gap:4px}
-.lg input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font:500 16px Manrope,sans-serif}
-.lg .err{color:#ffb3bd;font-weight:700;min-height:1.5em;margin:0}
-.net{margin:8px 0 0;font-size:13px;color:var(--mute)}.net.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#35d07f;margin-right:6px}.net.off{color:var(--yel);font-weight:700}
-.note{color:var(--mute);font-size:13px;margin:10px 0 0}
-.msg{background:var(--yel);color:#1d2733;border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
-.msg button{margin-left:8px;min-height:40px;border:0;border-radius:99px;padding:4px 14px;background:var(--red);color:#fff;font-weight:800}
-.ov{position:fixed;inset:0;background:rgba(3,12,24,.72);display:none;align-items:flex-start;justify-content:center;padding:max(4vh,12px) 12px;z-index:10;overflow-y:auto}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;color:var(--mute);font-size:13px}
+.meta b{color:var(--neo)}
+.net{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.net.ok::before{content:"●";color:var(--neo);margin-right:6px;animation:bl 2s steps(1) infinite}
+.net.off{color:var(--red)}
+.note{color:var(--mute);font-size:12px;margin:10px 0 0}
+.side{display:grid;gap:16px}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h2{font:400 12px/1.5 "Press Start 2P",monospace;color:var(--neo);margin:0 0 12px;text-shadow:var(--glow)}
+.ph{font-weight:700;color:var(--cy);font-size:13px}
+.ph::before{content:"> "}
+.cd{font:800 clamp(38px,11vw,54px)/1.05 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;color:var(--neo);text-shadow:var(--glow);margin:6px 0 4px;white-space:nowrap}
+.sub{color:var(--mute);font-size:13px}
+.bar{position:relative;height:14px;border:1px solid var(--line);border-radius:3px;margin:14px 0 6px;overflow:hidden;background:rgba(0,0,0,.6)}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--neo) 0 6px,transparent 6px 8px);box-shadow:var(--glow)}
+.bl{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--mute)}
+.lb{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.lb button{width:100%;display:grid;grid-template-columns:22px 10px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:6px 6px;border:0;border-radius:6px;background:transparent;color:var(--ink);text-align:left}
+.lb button:hover{background:rgba(0,255,106,.08)}
+.lb li:first-child .r{color:var(--neo);text-shadow:var(--glow)}
+.lb .r{font:400 11px "Press Start 2P",monospace;color:var(--mute);text-align:right}
+.lb .nm{font-weight:700;font-size:14px}
+.lb .pb{display:block;height:4px;background:rgba(0,255,106,.12);margin-top:5px;overflow:hidden}
+.lb .pb i{display:block;height:100%;background:var(--neo);box-shadow:var(--glow);transition:width .6s}
+.lb .sc{font-size:12px;white-space:nowrap;text-align:right;color:var(--mute)}
+.lb .sc b{color:var(--neo)}
+.msg{border:1px solid var(--red);color:var(--red);border-radius:8px;padding:10px 12px;font-weight:700;margin-bottom:10px;font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:flex-start;justify-content:center;padding:max(env(safe-area-inset-top),12px) 10px 12px;z-index:40;overflow-y:auto;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ov.on{display:flex}
-.pane{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(720px,100%)}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
-.pick button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 17px Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
-.pick button:hover{border-color:var(--yel)}
+.pane{background:#010c05;border:1px solid var(--neo);border-radius:12px;padding:16px;width:min(720px,100%);box-shadow:var(--glow)}
+.pane h2{font:400 13px/1.5 "Press Start 2P",monospace;color:var(--neo);margin:0;text-shadow:var(--glow)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-weight:700}
-.btn.p{background:var(--yel);color:#1d2733;border-color:transparent}
-.btn.x{background:transparent;color:#ffb3bd}
-.ed{display:grid;gap:6px;margin:14px 0}
-.er{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;gap:8px;align-items:center}
-.er .ix{font-size:13px;color:var(--mute);text-align:right}
-.er input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font:500 16px Manrope,sans-serif}
-.er input[type=checkbox]{width:24px;height:24px;margin:0 auto;accent-color:var(--red)}
-.er .tg{font-size:12px;color:var(--mute);min-width:44px;text-align:center}
-.er .ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-.win{text-align:center;align-self:center}
-.win b{display:block;font:800 clamp(56px,14vw,120px)/1 Unbounded,sans-serif;color:var(--yel);text-shadow:0 6px 0 var(--red)}
-.ov.on .win b{animation:st .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes st{from{transform:scale(2.2) rotate(-8deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.ov.on .win b{animation:none}.t{transition:none}}
-@media(max-width:600px){.t{font-size:13px;padding:6px 3px;border-radius:8px}.t.d::after{font-size:12px;right:4px}.er{grid-template-columns:22px 34px minmax(0,1fr) auto}.t.c,.t.d{padding-top:14px}.t.c::before{top:4px;left:4px;width:6px;height:6px}}
+.btn{min-height:44px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.6);color:var(--ink);padding:6px 14px;font-weight:700;font-size:13px}
+.btn.p{background:var(--neo);color:#021006;border-color:var(--neo);box-shadow:var(--glow)}
+.btn.x{color:var(--red);border-color:rgba(255,51,85,.5)}
+.ed{display:grid;gap:6px;margin:12px 0}
+.er{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;gap:6px;align-items:center}
+.er .ix{font-size:12px;color:var(--mute);text-align:right}
+.er input[type=text]{width:100%;min-height:44px;border-radius:6px;border:1px solid var(--line);background:#000;color:var(--ink);padding:6px 10px;font:400 16px "Ubuntu Mono",monospace}
+.er input[type=text]:focus{border-color:var(--neo);outline:none;box-shadow:var(--glow)}
+.er input[type=checkbox]{width:22px;height:22px;margin:0 auto;accent-color:var(--neo)}
+.er .tg{font-size:11px;color:var(--cy);min-width:40px;text-align:center}
+.er .ib{min-width:44px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:#000;color:var(--neo)}
+.hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.win{text-align:center;align-self:center;padding:20px}
+.win b{display:block;font:400 clamp(34px,12vw,84px)/1.2 "Press Start 2P",monospace;color:var(--neo);text-shadow:var(--glow),4px 0 0 var(--red),-4px 0 0 var(--cy)}
+.ov.on .win b{animation:wb 1.2s steps(2) 3}
+@keyframes wb{0%{transform:skewX(-12deg) scale(1.3)}50%{transform:skewX(10deg);text-shadow:var(--glow),-6px 0 0 var(--red),6px 0 0 var(--cy)}100%{transform:none}}
+.win p{font-weight:700;font-size:17px;color:var(--ink)}
+@media(max-width:600px){
+  .wrap{padding:12px 8px 0}
+  .board{padding:7px;border-radius:10px}
+  .hd,.grid{gap:4px}
+  .t{font-size:12.5px;padding:12px 2px 5px;min-height:84px;border-radius:5px}
+  .t.f{font-size:10.5px}
+  .er{grid-template-columns:20px 32px minmax(0,1fr) auto}
+  .box{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section class="fly" aria-label="Полетите">
-  <div class="fw">
-    <div class="fc"><span class="fd">пт 4.12</span><span class="fh">22:40 → 23:40</span><span class="fs">София → Малта</span></div>
-    <div class="fc"><span class="fd">нд 6.12</span><span class="fh">5:45 → 8:35</span><span class="fs">Малта → София</span></div>
-    <div class="fn">Ryanair, изпълнява Malta Air · местно време, в Малта е с 1 час назад</div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<section class="screen" id="login" aria-labelledby="lgH">
+  <div class="term" id="term">
+    <div class="tbar"><i></i><i></i><i></i><span>malta_bingo.sh</span></div>
+    <div class="tin">
+      <pre class="boot cur" id="boot" aria-hidden="true"></pre>
+      <h1 class="glitch" id="lgH" data-t="МАЛТА БИНГО">МАЛТА БИНГО</h1>
+      <p class="lsub">30 часа на острова · 7 агента · влез в системата</p>
+      <form class="lg" id="lgForm" autocomplete="on">
+        <label class="fld"><span>user&gt;</span><input id="lgName" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="име" required></label>
+        <label class="fld"><span>pass&gt;</span><input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder="••••••" required></label>
+        <p class="err" id="lgErr" aria-live="polite"></p>
+        <button class="go" type="submit">[ ВХОД ]</button>
+      </form>
+    </div>
   </div>
 </section>
-<header class="band top">
-  <h1>Малта бинго <small>30 часа на острова · 7 играчи · петък вечер до неделя сутрин</small></h1>
-  <div class="row">
-    <button class="chip" id="meBtn" type="button"><span class="dot" id="meDot"></span><span id="meName">Вход</span></button>
-    <button class="chip adm" id="admBtn" type="button" hidden>Админ панел</button>
-  </div>
-</header>
 
-<main class="band main">
-  <section>
-    <div id="msg"></div>
-    <div class="tabs" id="tabs" role="toolbar" aria-label="Чия карта гледаш"></div>
-    <div class="boat">
-      <div class="hd" aria-hidden="true"><span>М</span><span>А</span><span>Л</span><span>Т</span><span>А</span></div>
-      <div class="grid" id="grid"></div>
+<div class="screen" id="app" hidden>
+  <section class="fly" aria-label="Полетите">
+    <div class="fw">
+      <div class="fc"><span class="fd"><b>FR</b> · пт 4.12 · SOF → MLA</span><span class="fh">22:40→23:40</span></div>
+      <div class="fc"><span class="fd"><b>FR</b> · нд 6.12 · MLA → SOF</span><span class="fh">05:45→08:35</span></div>
+      <div class="fn">Ryanair / Malta Air · местно време · в Малта е с 1 час назад</div>
     </div>
-    <div class="meta"><span id="who">Зареждане…</span><span id="score"></span></div>
-    <p class="net" id="net"></p>
-    <p class="note">Цъкни на квадрат, щом го направиш. Отметките се виждат при всички. Синята точка е обща задача, която я има в картата на всички. Пет отметки в ред, колона или диагонал правят бинго.</p>
   </section>
 
-  <aside class="side">
-    <div class="box">
-      <div class="ph" id="phase">…</div>
-      <div class="cd" id="cd">--:--:--</div>
-      <div class="sub" id="cdSub"></div>
-      <div class="bar"><i id="barI" style="width:0"></i></div>
-      <div class="bl"><span>кацане пт 23:40</span><span id="barTxt"></span><span>излитане нд 5:45</span></div>
-    </div>
-    <div class="box">
-      <h2>Класиране</h2>
-      <ol class="lb" id="lb"></ol>
-    </div>
-  </aside>
-</main>
+  <div class="wrap">
+    <header class="top">
+      <h1 class="glitch" data-t="МАЛТА БИНГО">МАЛТА БИНГО</h1>
+      <div class="chips">
+        <button class="chip" id="meBtn" type="button"><span class="dot" id="meDot"></span><span id="meName"></span><span class="out">⏻ изход</span></button>
+        <button class="chip adm" id="admBtn" type="button" hidden>⚙ admin</button>
+      </div>
+    </header>
 
-<div class="ov" id="pickOv" role="dialog" aria-modal="true" aria-labelledby="pickH">
-  <div class="pane">
-    <h2 id="pickH">Вход</h2>
-    <div class="sub">Влез с името и паролата си. Телефонът ще те помни, докато не натиснеш „Изход“.</div>
-    <form class="lg" id="lgForm" autocomplete="on">
-      <label>Име<input id="lgName" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-      <label>Парола<input id="lgPass" name="password" type="password" autocomplete="current-password" required></label>
-      <p class="err" id="lgErr" aria-live="polite"></p>
-      <button class="btn p" type="submit">Влез</button>
-    </form>
+    <main class="main">
+      <section>
+        <div id="msg"></div>
+        <div class="tabs" id="tabs" role="toolbar" aria-label="Чия карта гледаш"></div>
+        <div class="board">
+          <div class="bh"><span id="who">…</span><span id="score"></span></div>
+          <div class="hd" aria-hidden="true"><span>М</span><span>А</span><span>Л</span><span>Т</span><span>А</span></div>
+          <div class="grid" id="grid"></div>
+        </div>
+        <p class="net" id="net"></p>
+        <p class="note">Цъкни квадрат, щом го направиш, и отметката се вижда при всички. Синьото квадратче в ъгъла значи обща задача. 5 в ред, колона или диагонал = БИНГО.</p>
+      </section>
+
+      <aside class="side">
+        <div class="box">
+          <div class="ph" id="phase">…</div>
+          <div class="cd" id="cd">--:--:--</div>
+          <div class="sub" id="cdSub"></div>
+          <div class="bar"><i id="barI" style="width:0"></i></div>
+          <div class="bl"><span>кацане 23:40</span><span id="barTxt"></span><span>излитане 05:45</span></div>
+        </div>
+        <div class="box">
+          <h2>КЛАСИРАНЕ</h2>
+          <ol class="lb" id="lb"></ol>
+        </div>
+      </aside>
+    </main>
   </div>
 </div>
 
 <div class="ov" id="admOv" role="dialog" aria-modal="true" aria-labelledby="admH">
   <div class="pane">
-    <div class="row" style="justify-content:space-between"><h2 id="admH" style="margin:0">Админ панел</h2><button class="btn" id="admClose" type="button">Затвори</button></div>
+    <div class="row" style="justify-content:space-between"><h2 id="admH">ADMIN PANEL</h2><button class="btn" id="admClose" type="button">✕ затвори</button></div>
     <div class="tabs" id="admTabs" style="margin-top:14px"></div>
     <div class="sub" id="admInfo"></div>
     <div class="ed" id="admEd"></div>
@@ -183,8 +251,8 @@ h2{font:600 18px/1.2 Unbounded,sans-serif;margin:0 0 12px}
       <button class="btn x" id="admNew" type="button">Нова случайна карта</button>
     </div>
     <hr class="hr">
-    <h2>Общи задачи за всички</h2>
-    <div class="sub">Промяната тук сменя текста във всички 7 карти. Отметките остават.</div>
+    <h2>ОБЩИ ЗАДАЧИ</h2>
+    <div class="sub" style="margin-top:6px">Промяната тук сменя текста във всички 7 карти. Отметките остават.</div>
     <div class="ed" id="comEd"></div>
     <button class="btn p" id="comSave" type="button">Запази за всички</button>
     <div class="sub" id="admMsg" style="margin-top:10px"></div>
@@ -192,8 +260,10 @@ h2{font:600 18px/1.2 Unbounded,sans-serif;margin:0 0 12px}
 </div>
 
 <div class="ov" id="winOv" role="dialog" aria-modal="true" aria-label="Бинго">
-  <div class="win"><b>БИНГО!</b><p id="winTxt" style="font-weight:700;font-size:18px"></p><button class="btn p" id="winClose" type="button">Продължаваме</button></div>
+  <div class="win"><b>БИНГО!</b><p id="winTxt"></p><button class="btn p" id="winClose" type="button">[ продължаваме ]</button></div>
 </div>
+
+<div class="grant" id="grant" hidden><b id="grantTxt">ACCESS GRANTED</b></div>
 
 <script>
 {
@@ -298,7 +368,7 @@ function renderMsg(){
   $("msg").innerHTML=h;
 }
 function renderTabs(){
-  $("tabs").innerHTML=PLAYERS.map(([id,nm,col])=>{const s=stats(cards[id]);return'<button type="button" data-v="'+id+'" aria-pressed="'+(id===view)+'"><span class="dot" style="background:'+col+'"></span>'+esc(nm)+' <span class="n">'+s.marks+'</span></button>'}).join("");
+  $("tabs").innerHTML=PLAYERS.map(([id,nm,col])=>{const s=stats(cards[id]);return'<button type="button" data-v="'+id+'" aria-pressed="'+(id===view)+'"><span class="dot" style="background:'+col+';color:'+col+'"></span>'+esc(nm)+' <span class="n">'+s.marks+'</span></button>'}).join("");
 }
 function renderGrid(){
   const c=cards[view],own=view===me;
@@ -317,11 +387,11 @@ function renderGrid(){
 function renderLb(){
   const rows=PLAYERS.map(([id,nm,col])=>({id,nm,col,...stats(cards[id])}));
   rows.sort((a,b)=>b.n-a.n||a.first-b.first||b.marks-a.marks);
-  $("lb").innerHTML=rows.map((r,i)=>'<li><button type="button" data-v="'+r.id+'"><span class="r">'+(i+1)+'</span><span class="dot" style="background:'+r.col+'"></span><span><span class="nm">'+esc(r.nm)+(r.id===me?" (ти)":"")+'</span><span class="pb"><i style="width:'+Math.round(r.marks/24*100)+'%"></i></span></span><span class="sc">'+(r.n?"<b>"+r.n+" бинго</b> · ":"")+r.marks+'/24</span></button></li>').join("");
+  $("lb").innerHTML=rows.map((r,i)=>'<li><button type="button" data-v="'+r.id+'"><span class="r">'+(i+1)+'</span><span class="dot" style="background:'+r.col+';color:'+r.col+'"></span><span><span class="nm">'+esc(r.nm)+(r.id===me?" (ти)":"")+'</span><span class="pb"><i style="width:'+Math.round(r.marks/24*100)+'%"></i></span></span><span class="sc">'+(r.n?"<b>"+r.n+" бинго</b> · ":"")+r.marks+'/24</span></button></li>').join("");
 }
 function renderMe(){
-  $("meName").textContent=me?PN[me][1]+" · изход":"Вход";
-  $("meDot").style.background=me?PN[me][2]:"transparent";
+  $("meName").textContent=me?PN[me][1].toLowerCase():"";
+  $("meDot").style.background=me?PN[me][2]:"transparent";$("meDot").style.color=me?PN[me][2]:"transparent";
   $("admBtn").hidden=me!==ADMIN;
 }
 function render(){renderMe();renderMsg();renderNet();renderTabs();renderGrid();renderLb()}
@@ -351,23 +421,55 @@ function tick(){
 }
 setInterval(tick,1000);tick();
 
-/* профили */
-function showLogin(){$("lgErr").textContent="";$("lgPass").value="";$("pickOv").classList.add("on");setTimeout(()=>$("lgName").focus(),50)}
+/* вход: отделен екран като терминал */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const BOOT=["> ssh agent@malta.bingo","> връзка 35.90°N 14.51°E ... <b>ok</b>","> полети SOF→MLA 22:40 · MLA→SOF 05:45","> цели за всеки агент: <b>25</b>","> нужна е идентификация"];
+let bootT=0;
+function typeBoot(){
+  const el=$("boot");clearTimeout(bootT);
+  const full=BOOT.join("\n");if(RM){el.innerHTML=full;return}
+  const plain=full.replace(/<\/?b>/g,"");let i=0;
+  const step=()=>{i+=2;let out=plain.slice(0,i);for(const w of ["ok","25"])out=out.split(w).join("<b>"+w+"</b>");el.innerHTML=out;if(i<plain.length)bootT=setTimeout(step,16)};step();
+}
+function showLogin(){
+  $("app").hidden=true;$("login").hidden=false;document.body.classList.remove("inapp");
+  $("lgErr").textContent="";$("lgPass").value="";typeBoot();
+  setTimeout(()=>{try{$("lgName").focus({preventScroll:true})}catch(e){}},300);
+}
+function showApp(){$("login").hidden=true;$("app").hidden=false;document.body.classList.add("inapp");window.scrollTo(0,0);render()}
 $("lgForm").onsubmit=e=>{
   e.preventDefault();
   const id=$("lgName").value.trim().toLowerCase(),pw=$("lgPass").value.trim().toLowerCase();
-  if(!PN[id]||pw!==id+"45"){$("lgErr").textContent="Грешно име или парола.";return}
-  me=id;store.set("mb_me",me);view=me;prevLines=null;$("pickOv").classList.remove("on");checkWin();render();
+  if(!PN[id]||pw!==id+"45"){
+    $("lgErr").textContent="ACCESS DENIED · грешно име или парола";
+    const t=$("term");t.classList.remove("shake");void t.offsetWidth;t.classList.add("shake");return;
+  }
+  me=id;store.set("mb_me",me);view=me;prevLines=cards[me]?stats(cards[me]).n:null;
+  document.activeElement&&document.activeElement.blur();
+  $("grantTxt").textContent="ACCESS GRANTED\n"+PN[me][1].toUpperCase();$("grantTxt").style.whiteSpace="pre-line";
+  $("grant").hidden=false;
+  setTimeout(()=>{$("grant").hidden=true;showApp()},RM?200:1100);
 };
-$("meBtn").onclick=()=>{me=null;store.set("mb_me","");prevLines=null;$("admOv").classList.remove("on");render();showLogin()};
-if(!me)showLogin();
+$("meBtn").onclick=()=>{me=null;store.set("mb_me","");prevLines=null;$("admOv").classList.remove("on");showLogin()};
+
+/* матричен дъжд */
+const cv=$("rain"),cx=cv.getContext("2d"),CH="МАЛТАБИНГО01アイウエオカキ<>/{}#$%ЖЮЯ0101";let drops=[],FS=16,lastF=0,W=0,H=0;
+function rsz(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);FS=W<600?14:16;drops=Array.from({length:Math.ceil(W/FS)},()=>Math.random()*-H/FS);cx.fillStyle="#020a04";cx.fillRect(0,0,W,H)}
+function frame(t){
+  requestAnimationFrame(frame);
+  if(document.hidden||t-lastF<55)return;lastF=t;
+  cx.fillStyle="rgba(2,10,4,.09)";cx.fillRect(0,0,W,H);cx.font=FS+"px 'JetBrains Mono',monospace";
+  for(let i=0;i<drops.length;i++){const y=drops[i]*FS;cx.fillStyle=Math.random()<.04?"#d8ffe6":"#00ff6a";cx.fillText(CH[Math.random()*CH.length|0],i*FS,y);drops[i]=y>H&&Math.random()>.975?0:drops[i]+1}
+}
+addEventListener("resize",rsz);rsz();if(!RM)requestAnimationFrame(frame);
 
 $("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;render()}};
 $("lb").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;render();$("tabs").scrollIntoView({block:"nearest",behavior:"smooth"})}};
 $("grid").onclick=e=>{
   const b=e.target.closest("[data-i]");if(!b||view!==me||!cards[me])return;
   const c=JSON.parse(JSON.stringify(cards[me]));const t=c.tiles[+b.dataset.i];if(!t||t.f)return;
-  t.d=t.d?0:Date.now();flash="";save(me,c);checkWin();render();
+  const i=+b.dataset.i;t.d=t.d?0:Date.now();flash="";save(me,c);checkWin();render();
+  if(t.d){const nb=$("grid").querySelector('[data-i="'+i+'"]');if(nb)nb.classList.add("hit")}
 };
 $("winClose").onclick=()=>$("winOv").classList.remove("on");
 $("winOv").onclick=e=>{if(e.target.id==="winOv")$("winOv").classList.remove("on")};
@@ -375,7 +477,7 @@ $("winOv").onclick=e=>{if(e.target.id==="winOv")$("winOv").classList.remove("on"
 /* админ */
 function admLoad(){ad=cards[admWho]?JSON.parse(JSON.stringify(cards[admWho])):null;$("admMsg").textContent="";admDraw()}
 function admDraw(){
-  $("admTabs").innerHTML=PLAYERS.map(([id,nm,col])=>'<button type="button" data-a="'+id+'" aria-pressed="'+(id===admWho)+'"><span class="dot" style="background:'+col+'"></span>'+esc(nm)+'</button>').join("");
+  $("admTabs").innerHTML=PLAYERS.map(([id,nm,col])=>'<button type="button" data-a="'+id+'" aria-pressed="'+(id===admWho)+'"><span class="dot" style="background:'+col+';color:'+col+'"></span>'+esc(nm)+'</button>').join("");
   if(!ad){$("admInfo").textContent="Тази карта още не съществува. „Нова случайна карта“ я създава.";$("admEd").innerHTML="";}
   else{
     const s=stats(ad);$("admInfo").textContent=s.marks+"/24 отметки · "+s.n+" бинго. Отметката е колонката с квадратчето.";
@@ -398,10 +500,10 @@ $("comSave").onclick=()=>{
   let n=0;for(const p of PLAYERS){const c=cards[p[0]];if(!c||!Array.isArray(c.tiles))continue;const cc=JSON.parse(JSON.stringify(c));cc.tiles.forEach(t=>{if(t.c){const k=Number(t.id.slice(1))-1;if(vals[k])t.t=vals[k]}});save(p[0],cc);n++}
   $("admMsg").textContent="Общите задачи са сменени в "+n+" карти.";admLoad();render();
 };
-document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const o of document.querySelectorAll(".ov.on"))if(o.id!=="pickOv"||me)o.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const o of document.querySelectorAll(".ov.on"))o.classList.remove("on")});
 
 if(me&&cards[me])prevLines=stats(cards[me]).n;
-render();
+if(me)showApp();else showLogin();
 
 /* данни: ntfy.sh, както при тамагочито */
 poll();
