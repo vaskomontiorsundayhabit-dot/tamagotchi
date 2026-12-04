@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Малта бинго</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: празнична, приятелска, като игра в колата на път
+   IDEA: бинго картон, боядисан като лузу, цветната малтийска лодка
+   PICTURE: самият картон 5×5 с колони М-А-Л-Т-А и малтийски кръст в центъра
+   COLOUR and TYPE: средиземноморско синьо, варовик, червено от флага, жълто от лодките; Unbounded + Manrope
+   LAYOUT: картон отляво, таймер и класиране отдясно; под 860px един под друг */
+:root{color-scheme:light dark;--bg:light-dark(#0d4f92,#061629);--bg2:light-dark(#0a3f76,#0c2342);--ink:#fff7e6;--mute:light-dark(#d3e3f5,#9fb4cc);--lime:light-dark(#f6e8c6,#e6d4a8);--tink:#1d2733;--red:#cf142b;--yel:#f6c431;--line:light-dark(rgba(255,255,255,.24),rgba(255,255,255,.14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding:clamp(16px,3vw,40px) max(4vw,12px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-bottom:0}
+h1{font:800 clamp(28px,4.4vw,46px)/1.05 Unbounded,sans-serif;margin:0;flex:1 1 auto;text-wrap:balance}
+h1 small{display:block;font:600 15px/1.4 Manrope,sans-serif;color:var(--mute);margin-top:6px}
+h2{font:600 18px/1.2 Unbounded,sans-serif;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:700}
+.chip.adm{background:var(--yel);color:#1d2733;border-color:transparent}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:1240px;margin:0 auto;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.tabs button{flex:none;min-height:40px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--tink)}
+.tabs .n{font-weight:500;opacity:.75}
+.boat{background:var(--yel);border-radius:18px;padding:clamp(6px,1.2vw,12px);box-shadow:0 0 0 4px var(--red),0 18px 40px rgba(0,0,0,.35)}
+.hd,.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.8vw,8px)}
+.hd span{font:800 clamp(18px,3vw,30px)/1.3 Unbounded,sans-serif;color:var(--red);text-align:center;padding-bottom:4px}
+.t{position:relative;min-height:clamp(74px,13vw,118px);border:0;border-radius:10px;background:var(--lime);color:var(--tink);font:600 13px/1.22 Manrope,sans-serif;padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;hyphens:auto;transition:transform .12s}
+.t:active{transform:scale(.96)}
+.t.c::before{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:#0d4f92}
+.t.d{background:var(--red);color:#fff}
+.t.d::after{content:"✓";position:absolute;top:2px;right:6px;font:800 15px Unbounded,sans-serif;color:var(--yel)}
+.t.d.c::before{background:#fff}
+.t.w{box-shadow:inset 0 0 0 3px #0d4f92}
+.t.f{background:#fff;color:var(--red);flex-direction:column;gap:2px;font-weight:800}
+.t.f svg{width:44%;max-width:46px}
+.t[disabled]{cursor:default}
+.t[disabled]:active{transform:none}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:12px;color:var(--mute);font-size:14px}
+.meta b{color:var(--ink)}
+.side{display:grid;gap:18px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ph{font-weight:700;color:var(--yel);font-size:15px}
+.cd{font:800 clamp(34px,5.5vw,54px)/1.05 Unbounded,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px;white-space:nowrap}
+.sub{color:var(--mute);font-size:14px}
+.bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.15);margin:16px 0 6px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--yel),var(--red));border-radius:99px}
+.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.lb{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.lb button{width:100%;display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left}
+.lb button:hover{background:rgba(255,255,255,.07)}
+.lb .r{font:800 14px Unbounded,sans-serif;color:var(--mute);text-align:right}
+.lb .nm{font-weight:700}
+.lb .pb{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:4px;overflow:hidden}
+.lb .pb i{display:block;height:100%;background:var(--yel)}
+.lb .sc{font-size:14px;white-space:nowrap;text-align:right}
+.lb .sc b{color:var(--yel)}
+.fl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.fl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+.fl .d{font:600 15px Unbounded,sans-serif;grid-row:span 2;color:var(--yel);white-space:nowrap}
+.fl .h{font-weight:800;white-space:nowrap}
+.fl .s{color:var(--mute);font-size:13px}
+.fly{background:var(--red);color:#fff;padding:12px max(4vw,12px)}
+.fw{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.fc{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.fd{font:600 14px Unbounded,sans-serif;color:var(--yel);white-space:nowrap}
+.fh{font:800 clamp(20px,3vw,26px)/1.1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fs{font-weight:700;font-size:15px;white-space:nowrap}
+.fn{font-size:13px;opacity:.9;flex:1 1 220px;text-align:right}
+@media(max-width:600px){.fn{text-align:left}}
+.lg{display:grid;gap:12px;margin-top:16px;max-width:380px}
+.lg label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.lg input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font:500 16px Manrope,sans-serif}
+.lg .err{color:#ffb3bd;font-weight:700;min-height:1.5em;margin:0}
+.net{margin:8px 0 0;font-size:13px;color:var(--mute)}.net.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#35d07f;margin-right:6px}.net.off{color:var(--yel);font-weight:700}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+.msg{background:var(--yel);color:#1d2733;border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
+.msg button{margin-left:8px;min-height:40px;border:0;border-radius:99px;padding:4px 14px;background:var(--red);color:#fff;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(3,12,24,.72);display:none;align-items:flex-start;justify-content:center;padding:max(4vh,12px) 12px;z-index:10;overflow-y:auto}
+.ov.on{display:flex}
+.pane{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(720px,100%)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.pick button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 17px Unbounded,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.pick button:hover{border-color:var(--yel)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-weight:700}
+.btn.p{background:var(--yel);color:#1d2733;border-color:transparent}
+.btn.x{background:transparent;color:#ffb3bd}
+.ed{display:grid;gap:6px;margin:14px 0}
+.er{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.er .ix{font-size:13px;color:var(--mute);text-align:right}
+.er input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font:500 16px Manrope,sans-serif}
+.er input[type=checkbox]{width:24px;height:24px;margin:0 auto;accent-color:var(--red)}
+.er .tg{font-size:12px;color:var(--mute);min-width:44px;text-align:center}
+.er .ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.win{text-align:center;align-self:center}
+.win b{display:block;font:800 clamp(56px,14vw,120px)/1 Unbounded,sans-serif;color:var(--yel);text-shadow:0 6px 0 var(--red)}
+.ov.on .win b{animation:st .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes st{from{transform:scale(2.2) rotate(-8deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ov.on .win b{animation:none}.t{transition:none}}
+@media(max-width:600px){.t{font-size:13px;padding:6px 3px;border-radius:8px}.t.d::after{font-size:12px;right:4px}.er{grid-template-columns:22px 34px minmax(0,1fr) auto}.t.c,.t.d{padding-top:14px}.t.c::before{top:4px;left:4px;width:6px;height:6px}}
+</style>
+</head>
+<body>
+<section class="fly" aria-label="Полетите">
+  <div class="fw">
+    <div class="fc"><span class="fd">пт 4.12</span><span class="fh">22:40 → 23:40</span><span class="fs">София → Малта</span></div>
+    <div class="fc"><span class="fd">нд 6.12</span><span class="fh">5:45 → 8:35</span><span class="fs">Малта → София</span></div>
+    <div class="fn">Ryanair, изпълнява Malta Air · местно време, в Малта е с 1 час назад</div>
+  </div>
+</section>
+<header class="band top">
+  <h1>Малта бинго <small>30 часа на острова · 7 играчи · петък вечер до неделя сутрин</small></h1>
+  <div class="row">
+    <button class="chip" id="meBtn" type="button"><span class="dot" id="meDot"></span><span id="meName">Вход</span></button>
+    <button class="chip adm" id="admBtn" type="button" hidden>Админ панел</button>
+  </div>
+</header>
+
+<main class="band main">
+  <section>
+    <div id="msg"></div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Чия карта гледаш"></div>
+    <div class="boat">
+      <div class="hd" aria-hidden="true"><span>М</span><span>А</span><span>Л</span><span>Т</span><span>А</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="meta"><span id="who">Зареждане…</span><span id="score"></span></div>
+    <p class="net" id="net"></p>
+    <p class="note">Цъкни на квадрат, щом го направиш. Отметките се виждат при всички. Синята точка е обща задача, която я има в картата на всички. Пет отметки в ред, колона или диагонал правят бинго.</p>
+  </section>
+
+  <aside class="side">
+    <div class="box">
+      <div class="ph" id="phase">…</div>
+      <div class="cd" id="cd">--:--:--</div>
+      <div class="sub" id="cdSub"></div>
+      <div class="bar"><i id="barI" style="width:0"></i></div>
+      <div class="bl"><span>кацане пт 23:40</span><span id="barTxt"></span><span>излитане нд 5:45</span></div>
+    </div>
+    <div class="box">
+      <h2>Класиране</h2>
+      <ol class="lb" id="lb"></ol>
+    </div>
+  </aside>
+</main>
+
+<div class="ov" id="pickOv" role="dialog" aria-modal="true" aria-labelledby="pickH">
+  <div class="pane">
+    <h2 id="pickH">Вход</h2>
+    <div class="sub">Влез с името и паролата си. Телефонът ще те помни, докато не натиснеш „Изход“.</div>
+    <form class="lg" id="lgForm" autocomplete="on">
+      <label>Име<input id="lgName" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Парола<input id="lgPass" name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="lgErr" aria-live="polite"></p>
+      <button class="btn p" type="submit">Влез</button>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="admOv" role="dialog" aria-modal="true" aria-labelledby="admH">
+  <div class="pane">
+    <div class="row" style="justify-content:space-between"><h2 id="admH" style="margin:0">Админ панел</h2><button class="btn" id="admClose" type="button">Затвори</button></div>
+    <div class="tabs" id="admTabs" style="margin-top:14px"></div>
+    <div class="sub" id="admInfo"></div>
+    <div class="ed" id="admEd"></div>
+    <div class="row">
+      <button class="btn p" id="admSave" type="button">Запази картата</button>
+      <button class="btn" id="admShuf" type="button">Разбъркай местата</button>
+      <button class="btn" id="admClear" type="button">Махни отметките</button>
+      <button class="btn x" id="admNew" type="button">Нова случайна карта</button>
+    </div>
+    <hr class="hr">
+    <h2>Общи задачи за всички</h2>
+    <div class="sub">Промяната тук сменя текста във всички 7 карти. Отметките остават.</div>
+    <div class="ed" id="comEd"></div>
+    <button class="btn p" id="comSave" type="button">Запази за всички</button>
+    <div class="sub" id="admMsg" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="ov" id="winOv" role="dialog" aria-modal="true" aria-label="Бинго">
+  <div class="win"><b>БИНГО!</b><p id="winTxt" style="font-weight:700;font-size:18px"></p><button class="btn p" id="winClose" type="button">Продължаваме</button></div>
+</div>
+
+<script>
+{
+const PLAYERS=[["vasko","Vasko","#cf142b"],["andy","Andy","#f6c431"],["edy","Edy","#35b46e"],["tony","Tony","#ff8a3d"],["niky","Niky","#b07cff"],["vesy","Vesy","#ff6fb1"],["somy","Somy","#4fd1ff"]];
+const ADMIN="vasko";
+const PN=Object.fromEntries(PLAYERS.map(p=>[p[0],p]));
+const T={off:Date.UTC(2026,11,4,20,40),land:Date.UTC(2026,11,4,22,40),back:Date.UTC(2026,11,6,4,45),home:Date.UTC(2026,11,6,6,35)};
+const FREE="Кацнахме в Малта";
+const COMMON=["Пастицизи за закуска","Бира Cisk","Кинни, местната сода","Upper Barrakka Gardens","Оръдието в 12:00 или 16:00","Republic Street, Валета","Снимка с цветен балкон","Портата на Мдина","Ферибот Слийма–Валета","Нощ в Paceville","Снимка с малтийска котка","Кажи „Grazzi“ на местен"];
+const POOL=["Ftira с риба тон","Фенек (заек) за вечеря","Крака в морето през декември","Червена телефонна будка","Возене с малтийски автобус","Снимка с лузу (цветна лодка)","Магнитче за хладилника","Imqaret, сладки с фурми","Кажи „Bongu“ сутринта","Залез над морето","Lower Barrakka Gardens","Трите града отсреща","Карета karozzin","Табела на малтийски на глас","Надписът LOVE в Спинола","Коктейл с изглед към морето","Пакет Twistees","Бар на Strait Street","Наздраве: „Saħħa!“","Коледната украса във Валета","Покупка под 2 €","Групова снимка на всички 7","Заспиване в транспорта","Под 4 часа сън","Комплимент на непознат","Намери българин в Малта","Сладолед през декември","Шот Bajtra от кактус","Hobż biż-żejt","Tower Road, Слийма","Круизен кораб в пристанището","Шоколадова торта във Fontanella","Залез от стените на Мдина","Църква с два часовника","Преброй 10 котки","Час без Google Maps","Картичка до вкъщи","Валета от ферибота","20 000 крачки за ден","Qubbajt, малтийски нуга","Видео: танц на улицата","Снимка с полицай","Катедралата Св. Йоан","Пастицизи с грах и с рикота","Сувенир от пазар","Selfie с малтийския кръст","Чаша малтийско вино","Научи дума на малтийски","Снимка на Grand Harbour","Вечеря в малтийска таверна","Фонтанът Тритон","Кафе в Caffe Cordina"];
+const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const CROSS='<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 50 30 6l20 12 20-12zM50 50l44-20-12 20 12 20zM50 50l20 44-20-12-20 12zM50 50 6 70l12-20L6 30z"/></svg>';
+
+const TOPIC="malta-bingo-vk7q2x9d4m";const NT="https://ntfy.sh/"+TOPIC;
+const INIT={"vasko":{"tiles":[{"id":"p6","t":"Бар на Strait Street"},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"p4","t":"Фонтанът Тритон"},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"p9","t":"Групова снимка на всички 7"},{"id":"c2","t":"Бира Cisk","c":1},{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"p12","t":"Залез над морето"},{"id":"p10","t":"Сувенир от пазар"},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"p1","t":"Lower Barrakka Gardens"},{"id":"p11","t":"Намери българин в Малта"},{"id":"p7","t":"Валета от ферибота"},{"id":"p3","t":"Трите града отсреща"},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p8","t":"Църква с два часовника"},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"p2","t":"Qubbajt, малтийски нуга"},{"id":"p5","t":"Возене с малтийски автобус"},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"c8","t":"Портата на Мдина","c":1}],"u":0},"andy":{"tiles":[{"id":"p3","t":"Коледната украса във Валета"},{"id":"p11","t":"Hobż biż-żejt"},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"c2","t":"Бира Cisk","c":1},{"id":"p4","t":"Крака в морето през декември"},{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p12","t":"Комплимент на непознат"},{"id":"p5","t":"Научи дума на малтийски"},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"p10","t":"Imqaret, сладки с фурми"},{"id":"p6","t":"Сладолед през декември"},{"id":"p1","t":"Табела на малтийски на глас"},{"id":"p7","t":"Коктейл с изглед към морето"},{"id":"p2","t":"Червена телефонна будка"},{"id":"p8","t":"Пакет Twistees"},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p9","t":"Магнитче за хладилника"},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1}],"u":0},"edy":{"tiles":[{"id":"p12","t":"Шоколадова торта във Fontanella"},{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"p10","t":"Selfie с малтийския кръст"},{"id":"p6","t":"Фенек (заек) за вечеря"},{"id":"p8","t":"Снимка с лузу (цветна лодка)"},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"c2","t":"Бира Cisk","c":1},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"p3","t":"Под 4 часа сън"},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"p11","t":"Снимка на Grand Harbour"},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p2","t":"Чаша малтийско вино"},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p5","t":"Шот Bajtra от кактус"},{"id":"p4","t":"Заспиване в транспорта"},{"id":"p7","t":"Кафе в Caffe Cordina"},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"p1","t":"Вечеря в малтийска таверна"},{"id":"p9","t":"Наздраве: „Saħħa!“"}],"u":0},"tony":{"tiles":[{"id":"p11","t":"Надписът LOVE в Спинола"},{"id":"p7","t":"20 000 крачки за ден"},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"p12","t":"Катедралата Св. Йоан"},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"p2","t":"Час без Google Maps"},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"p1","t":"Преброй 10 котки"},{"id":"p4","t":"Видео: танц на улицата"},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"p8","t":"Круизен кораб в пристанището"},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p5","t":"Карета karozzin"},{"id":"p9","t":"Пастицизи с грах и с рикота"},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"p10","t":"Снимка с полицай"},{"id":"c2","t":"Бира Cisk","c":1},{"id":"p3","t":"Залез от стените на Мдина"},{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"p6","t":"Tower Road, Слийма"}],"u":0},"niky":{"tiles":[{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"p10","t":"Бар на Strait Street"},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"p1","t":"Кажи „Bongu“ сутринта"},{"id":"p6","t":"Qubbajt, малтийски нуга"},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"p3","t":"Картичка до вкъщи"},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p11","t":"Валета от ферибота"},{"id":"p5","t":"Lower Barrakka Gardens"},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"c2","t":"Бира Cisk","c":1},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"p9","t":"Возене с малтийски автобус"},{"id":"p7","t":"Трите града отсреща"},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p4","t":"Ftira с риба тон"},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"p2","t":"Покупка под 2 €"},{"id":"p8","t":"Фонтанът Тритон"},{"id":"p12","t":"Църква с два часовника"},{"id":"c10","t":"Нощ в Paceville","c":1}],"u":0},"vesy":{"tiles":[{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"p5","t":"Табела на малтийски на глас"},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"p2","t":"Сувенир от пазар"},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"p8","t":"Крака в морето през декември"},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"p11","t":"Коктейл с изглед към морето"},{"id":"p10","t":"Сладолед през декември"},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"p9","t":"Научи дума на малтийски"},{"id":"p12","t":"Пакет Twistees"},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"p6","t":"Червена телефонна будка"},{"id":"c2","t":"Бира Cisk","c":1},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p3","t":"Намери българин в Малта"},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p4","t":"Залез над морето"},{"id":"c6","t":"Republic Street, Валета","c":1},{"id":"p7","t":"Коледната украса във Валета"},{"id":"p1","t":"Групова снимка на всички 7"}],"u":0},"somy":{"tiles":[{"id":"p5","t":"Вечеря в малтийска таверна"},{"id":"p3","t":"Hobż biż-żejt"},{"id":"c10","t":"Нощ в Paceville","c":1},{"id":"c1","t":"Пастицизи за закуска","c":1},{"id":"c9","t":"Ферибот Слийма–Валета","c":1},{"id":"c8","t":"Портата на Мдина","c":1},{"id":"p1","t":"Магнитче за хладилника"},{"id":"c12","t":"Кажи „Grazzi“ на местен","c":1},{"id":"p2","t":"Imqaret, сладки с фурми"},{"id":"c2","t":"Бира Cisk","c":1},{"id":"p7","t":"Под 4 часа сън"},{"id":"c4","t":"Upper Barrakka Gardens","c":1},{"id":"free","t":"Кацнахме в Малта","f":1},{"id":"c11","t":"Снимка с малтийска котка","c":1},{"id":"c3","t":"Кинни, местната сода","c":1},{"id":"p4","t":"Комплимент на непознат"},{"id":"p10","t":"Фенек (заек) за вечеря"},{"id":"p6","t":"Чаша малтийско вино"},{"id":"c5","t":"Оръдието в 12:00 или 16:00","c":1},{"id":"p12","t":"Снимка с лузу (цветна лодка)"},{"id":"c7","t":"Снимка с цветен балкон","c":1},{"id":"p11","t":"Кафе в Caffe Cordina"},{"id":"p9","t":"Шот Bajtra от кактус"},{"id":"p8","t":"Заспиване в транспорта"},{"id":"c6","t":"Republic Street, Валета","c":1}],"u":0}};
+const okCard=c=>c&&Array.isArray(c.tiles)&&c.tiles.length===25&&c.tiles.every(t=>t&&typeof t.t==="string");
+let cards={};for(const id in INIT)cards[id]=INIT[id];
+try{const sv=JSON.parse(store.get("mb_cards")||"{}");for(const id in sv)if(PN[id]&&okCard(sv[id])&&(sv[id].u||0)>=(cards[id].u||0))cards[id]=sv[id]}catch(e){}
+let pend=new Set();try{(JSON.parse(store.get("mb_pend")||"[]")).forEach(id=>{if(PN[id])pend.add(id)})}catch(e){}
+let net="wait",lastOk=0,loaded=false,since="all";const seenAt={};
+let me=PN[store.get("mb_me")]?store.get("mb_me"):null;
+let view=me||"vasko";
+let prevLines=null,admWho="vasko",ad=null,flash="";
+
+const done=t=>t&&(t.f||t.d);
+function stats(c){
+  const tl=c&&Array.isArray(c.tiles)?c.tiles:[];
+  let marks=0;tl.forEach(t=>{if(t&&t.d&&!t.f)marks++});
+  let n=0,first=Infinity;const win=new Set();
+  if(tl.length===25)for(const l of LINES){if(l.every(i=>done(tl[i]))){n++;l.forEach(i=>win.add(i));first=Math.min(first,Math.max(...l.map(i=>tl[i].f?0:Number(tl[i].d)||0)))}}
+  return{marks,n,first,win};
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function commonTexts(){const out=COMMON.slice();for(const id in cards){const tl=cards[id].tiles||[];tl.forEach(t=>{if(t&&t.c){const k=Number(t.id.slice(1))-1;if(k>=0&&k<12)out[k]=t.t}})}return out}
+function genCard(id){
+  const ct=commonTexts();
+  const com=ct.map((t,i)=>({id:"c"+(i+1),t,c:true,d:0}));
+  const per=shuffle(POOL.filter(p=>!ct.includes(p))).slice(0,12).map((t,i)=>({id:"p"+(i+1),t,c:false,d:0}));
+  const tl=shuffle(com.concat(per));tl.splice(12,0,{id:"free",t:FREE,f:true,d:0});
+  return{name:PN[id][1],tiles:tl};
+}
+
+/* записи: всяка промяна отива в ntfy.sh като цялата карта с време u; печели по-новото */
+const keep=()=>{store.set("mb_cards",JSON.stringify(cards));store.set("mb_pend",JSON.stringify([...pend]))};
+let flushT=0,flushing=false;
+function save(id,data){data.u=Date.now();cards[id]=data;pend.add(id);keep();clearTimeout(flushT);flushT=setTimeout(flush,600)}
+async function flush(){
+  if(flushing||!pend.size)return;flushing=true;
+  for(const id of [...pend]){
+    const c=cards[id];
+    try{const r=await fetch(NT,{method:"POST",body:JSON.stringify({k:"card",id,card:c})});if(!r.ok)throw 0;if(cards[id]===c)pend.delete(id);seenAt[id]=Date.now();net="ok";lastOk=Date.now()}
+    catch(e){net="off";break}
+  }
+  keep();flushing=false;renderNet();
+  if(pend.size){clearTimeout(flushT);flushT=setTimeout(flush,10000)}
+}
+function take(ev){
+  if(!ev||ev.event!=="message"||!ev.message)return false;
+  let m;try{m=JSON.parse(ev.message)}catch(e){return false}
+  if(!m||m.k!=="card"||!PN[m.id]||!okCard(m.card))return false;
+  seenAt[m.id]=Math.max(seenAt[m.id]||0,(ev.time||0)*1000);
+  const cur=cards[m.id];
+  if(pend.has(m.id)&&cur&&(cur.u||0)>=(m.card.u||0))return false;
+  if(!cur||(m.card.u||0)>(cur.u||0)){cards[m.id]=m.card;pend.delete(m.id);return true}
+  return false;
+}
+async function poll(){
+  try{
+    const r=await fetch(NT+"/json?poll=1&since="+since,{cache:"no-store"});if(!r.ok)throw 0;
+    const txt=await r.text();let ch=false;
+    for(const ln of txt.split("\n")){if(!ln.trim())continue;let ev;try{ev=JSON.parse(ln)}catch(e){continue}if(ev.id)since=ev.id;if(take(ev))ch=true}
+    net="ok";lastOk=Date.now();
+    const first=!loaded;loaded=true;
+    if(ch){keep();checkWin();render()}else renderNet();
+    if(first)refresh();
+    if(pend.size)flush();
+  }catch(e){net="off";renderNet()}
+}
+/* ntfy.sh пази съобщенията 12 часа: картите, които отдавна не са минавали, се пращат пак */
+function refresh(){
+  const now=Date.now();let k=0;
+  for(const p of PLAYERS){const id=p[0],c=cards[id];if(!c||!c.u||pend.has(id))continue;
+    const age=now-(seenAt[id]||0);
+    if((id===me&&age>4*3600e3)||age>8*3600e3){pend.add(id);k++}}
+  if(k)flush();
+}
+function renderNet(){
+  const el=$("net");if(!el)return;
+  if(pend.size&&net==="off"){el.textContent="Няма връзка. Отметките са запазени на телефона и ще се изпратят сами.";el.className="net off"}
+  else if(net==="off"){el.textContent="Няма връзка. Показвам последното, което знам.";el.className="net off"}
+  else if(!loaded){el.textContent="Зареждам картите на всички…";el.className="net"}
+  else{el.textContent=pend.size?"Изпращам…":"На живо · обновява се на 15 секунди";el.className="net ok"}
+}
+
+function renderMsg(){
+  let h="";
+  if(flash)h+='<div class="msg">'+esc(flash)+'</div>';
+  $("msg").innerHTML=h;
+}
+function renderTabs(){
+  $("tabs").innerHTML=PLAYERS.map(([id,nm,col])=>{const s=stats(cards[id]);return'<button type="button" data-v="'+id+'" aria-pressed="'+(id===view)+'"><span class="dot" style="background:'+col+'"></span>'+esc(nm)+' <span class="n">'+s.marks+'</span></button>'}).join("");
+}
+function renderGrid(){
+  const c=cards[view],own=view===me;
+  const tl=c&&Array.isArray(c.tiles)&&c.tiles.length===25?c.tiles:null;
+  const s=stats(c);
+  if(!tl){$("grid").innerHTML=Array.from({length:25},(_,i)=>'<button class="t'+(i===12?' f':'')+'" disabled>'+(i===12?CROSS:"")+'</button>').join("")}
+  else $("grid").innerHTML=tl.map((t,i)=>{
+    if(t.f)return'<button class="t f'+(s.win.has(i)?' w':'')+'" type="button" disabled>'+CROSS+'<span>'+esc(t.t)+'</span></button>';
+    const cl="t"+(t.c?" c":"")+(t.d?" d":"")+(s.win.has(i)?" w":"");
+    const tip=t.d?"Отметнато "+new Date(Number(t.d)).toLocaleString("bg-BG",{timeZone:"Europe/Malta",weekday:"short",hour:"2-digit",minute:"2-digit"})+" (малтийско време)":"";
+    return'<button class="'+cl+'" type="button" data-i="'+i+'"'+(own?'':' disabled')+(tip?' title="'+esc(tip)+'"':'')+' aria-pressed="'+!!t.d+'">'+esc(t.t)+'</button>';
+  }).join("");
+  $("who").innerHTML=own?"Твоята карта":"Гледаш картата на <b>"+esc(PN[view][1])+"</b>";
+  $("score").innerHTML="<b>"+s.marks+"</b>/24 отметки · <b>"+s.n+"</b> бинго";
+}
+function renderLb(){
+  const rows=PLAYERS.map(([id,nm,col])=>({id,nm,col,...stats(cards[id])}));
+  rows.sort((a,b)=>b.n-a.n||a.first-b.first||b.marks-a.marks);
+  $("lb").innerHTML=rows.map((r,i)=>'<li><button type="button" data-v="'+r.id+'"><span class="r">'+(i+1)+'</span><span class="dot" style="background:'+r.col+'"></span><span><span class="nm">'+esc(r.nm)+(r.id===me?" (ти)":"")+'</span><span class="pb"><i style="width:'+Math.round(r.marks/24*100)+'%"></i></span></span><span class="sc">'+(r.n?"<b>"+r.n+" бинго</b> · ":"")+r.marks+'/24</span></button></li>').join("");
+}
+function renderMe(){
+  $("meName").textContent=me?PN[me][1]+" · изход":"Вход";
+  $("meDot").style.background=me?PN[me][2]:"transparent";
+  $("admBtn").hidden=me!==ADMIN;
+}
+function render(){renderMe();renderMsg();renderNet();renderTabs();renderGrid();renderLb()}
+
+function checkWin(){
+  if(!me||!cards[me])return;
+  const n=stats(cards[me]).n;
+  if(prevLines!==null&&n>prevLines){$("winTxt").textContent=n===1?"Първа линия, "+PN[me][1]+"!":n+" линии, "+PN[me][1]+"!";$("winOv").classList.add("on")}
+  prevLines=n;
+}
+
+/* таймер */
+const two=n=>String(n).padStart(2,"0");
+function fmt(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return two(Math.floor(s/3600))+":"+two(Math.floor(s/60)%60)+":"+two(s%60)}
+const mt=ts=>new Date(ts).toLocaleString("bg-BG",{timeZone:"Europe/Malta",weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+function tick(){
+  const now=Date.now();let ph,to,sub;
+  if(now<T.off){ph="До излитане към Малта";to=T.off;sub="Излитаме пт 4.12 в 22:40 българско време"}
+  else if(now<T.land){ph="Във въздуха";to=T.land;sub="Кацаме в 23:40 малтийско време"}
+  else if(now<T.back){ph="Остава ни в Малта";to=T.back;sub="Полетът обратно е нд 6.12 в 5:45. Бъдете на летището около 4:15."}
+  else if(now<T.home){ph="Летим към вкъщи";to=T.home;sub="Кацаме в София в 8:35"}
+  else{ph="Прибрахме се";to=now;sub="Финалното класиране е долу."}
+  $("phase").textContent=ph;$("cd").textContent=fmt(to-now);$("cdSub").textContent=sub;
+  const p=Math.min(1,Math.max(0,(now-T.land)/(T.back-T.land)));
+  $("barI").style.width=(p*100).toFixed(2)+"%";
+  $("barTxt").textContent=Math.floor((Math.min(Math.max(now,T.land),T.back)-T.land)/3600000)+" от 30 ч";
+}
+setInterval(tick,1000);tick();
+
+/* профили */
+function showLogin(){$("lgErr").textContent="";$("lgPass").value="";$("pickOv").classList.add("on");setTimeout(()=>$("lgName").focus(),50)}
+$("lgForm").onsubmit=e=>{
+  e.preventDefault();
+  const id=$("lgName").value.trim().toLowerCase(),pw=$("lgPass").value.trim().toLowerCase();
+  if(!PN[id]||pw!==id+"45"){$("lgErr").textContent="Грешно име или парола.";return}
+  me=id;store.set("mb_me",me);view=me;prevLines=null;$("pickOv").classList.remove("on");checkWin();render();
+};
+$("meBtn").onclick=()=>{me=null;store.set("mb_me","");prevLines=null;$("admOv").classList.remove("on");render();showLogin()};
+if(!me)showLogin();
+
+$("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;render()}};
+$("lb").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;render();$("tabs").scrollIntoView({block:"nearest",behavior:"smooth"})}};
+$("grid").onclick=e=>{
+  const b=e.target.closest("[data-i]");if(!b||view!==me||!cards[me])return;
+  const c=JSON.parse(JSON.stringify(cards[me]));const t=c.tiles[+b.dataset.i];if(!t||t.f)return;
+  t.d=t.d?0:Date.now();flash="";save(me,c);checkWin();render();
+};
+$("winClose").onclick=()=>$("winOv").classList.remove("on");
+$("winOv").onclick=e=>{if(e.target.id==="winOv")$("winOv").classList.remove("on")};
+
+/* админ */
+function admLoad(){ad=cards[admWho]?JSON.parse(JSON.stringify(cards[admWho])):null;$("admMsg").textContent="";admDraw()}
+function admDraw(){
+  $("admTabs").innerHTML=PLAYERS.map(([id,nm,col])=>'<button type="button" data-a="'+id+'" aria-pressed="'+(id===admWho)+'"><span class="dot" style="background:'+col+'"></span>'+esc(nm)+'</button>').join("");
+  if(!ad){$("admInfo").textContent="Тази карта още не съществува. „Нова случайна карта“ я създава.";$("admEd").innerHTML="";}
+  else{
+    const s=stats(ad);$("admInfo").textContent=s.marks+"/24 отметки · "+s.n+" бинго. Отметката е колонката с квадратчето.";
+    $("admEd").innerHTML=ad.tiles.map((t,i)=>'<div class="er"><span class="ix">'+(i+1)+'</span>'+(t.f?'<span class="tg">FREE</span>':'<input type="checkbox" data-k="'+i+'" aria-label="Отметнато"'+(t.d?" checked":"")+'>')+'<input type="text" maxlength="48" data-e="'+i+'" value="'+esc(t.t)+'" aria-label="Задача '+(i+1)+'">'+(t.c?'<span class="tg">обща</span>':t.f?'<span class="tg"></span>':'<button class="ib" type="button" data-r="'+i+'" title="Случайна друга задача" aria-label="Случайна друга задача">↻</button>')+'</div>').join("");
+  }
+  $("comEd").innerHTML=commonTexts().map((t,i)=>'<div class="er" style="grid-template-columns:28px minmax(0,1fr)"><span class="ix">'+(i+1)+'</span><input type="text" maxlength="48" data-c="'+i+'" value="'+esc(t)+'" aria-label="Обща задача '+(i+1)+'"></div>').join("");
+}
+$("admBtn").onclick=()=>{admWho=view;admLoad();$("admOv").classList.add("on")};
+$("admClose").onclick=()=>$("admOv").classList.remove("on");
+$("admTabs").onclick=e=>{const b=e.target.closest("[data-a]");if(b){admWho=b.dataset.a;admLoad()}};
+$("admEd").oninput=e=>{const i=e.target.dataset.e;if(i!=null&&ad)ad.tiles[+i].t=e.target.value};
+$("admEd").onchange=e=>{const i=e.target.dataset.k;if(i!=null&&ad){ad.tiles[+i].d=e.target.checked?(Number(cards[admWho]?.tiles?.[+i]?.d)||Date.now()):0;admDraw()}};
+$("admEd").onclick=e=>{const i=e.target.dataset.r;if(i==null||!ad)return;const used=new Set(ad.tiles.map(t=>t.t));const opts=POOL.filter(p=>!used.has(p));if(!opts.length)return;ad.tiles[+i].t=opts[Math.floor(Math.random()*opts.length)];ad.tiles[+i].d=0;admDraw()};
+$("admSave").onclick=()=>{if(!ad)return;ad.tiles.forEach(t=>t.t=String(t.t).trim().slice(0,48)||"(празно)");save(admWho,ad);ad=JSON.parse(JSON.stringify(ad));$("admMsg").textContent="Картата на "+PN[admWho][1]+" е запазена.";render()};
+$("admShuf").onclick=()=>{if(!ad)return;const rest=shuffle(ad.tiles.filter(t=>!t.f));rest.splice(12,0,ad.tiles.find(t=>t.f)||{id:"free",t:FREE,f:true,d:0});ad.tiles=rest;$("admMsg").textContent="Разбъркано. Натисни „Запази картата“.";admDraw()};
+$("admClear").onclick=()=>{if(!ad)return;ad.tiles.forEach(t=>{if(!t.f)t.d=0});$("admMsg").textContent="Отметките са махнати в черновата. Натисни „Запази картата“.";admDraw()};
+$("admNew").onclick=()=>{const keep=ad;ad=genCard(admWho);$("admMsg").textContent=keep?"Нова карта в черновата. Старата остава, докато не натиснеш „Запази картата“.":"Нова карта в черновата. Натисни „Запази картата“.";admDraw()};
+$("comSave").onclick=()=>{
+  const vals=[...document.querySelectorAll("[data-c]")].map(x=>x.value.trim().slice(0,48));
+  let n=0;for(const p of PLAYERS){const c=cards[p[0]];if(!c||!Array.isArray(c.tiles))continue;const cc=JSON.parse(JSON.stringify(c));cc.tiles.forEach(t=>{if(t.c){const k=Number(t.id.slice(1))-1;if(vals[k])t.t=vals[k]}});save(p[0],cc);n++}
+  $("admMsg").textContent="Общите задачи са сменени в "+n+" карти.";admLoad();render();
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const o of document.querySelectorAll(".ov.on"))if(o.id!=="pickOv"||me)o.classList.remove("on")});
+
+if(me&&cards[me])prevLines=stats(cards[me]).n;
+render();
+
+/* данни: ntfy.sh, както при тамагочито */
+poll();
+setInterval(()=>{if(!document.hidden)poll()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+addEventListener("online",()=>{poll();flush()});
+addEventListener("pagehide",()=>keep());
+}
+</script>
+</body>
+</html>
