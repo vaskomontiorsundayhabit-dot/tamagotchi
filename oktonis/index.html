@@ -812,6 +812,17 @@ const IART = (() => {
     futureletter: () => { M("letter", 0, 0.02, 1); FX.spark(); st(); },
     ghostblueprint: () => { F("#2f5f9e", () => rr(-0.38, -0.3, 0.76, 0.6, 0.03)); c.strokeStyle = "#cfe8ff"; c.lineWidth = 0.02; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * 0.1, -0.28); c.lineTo(i * 0.1, 0.28); c.stroke(); } c.lineWidth = 0.035; c.beginPath(); c.moveTo(-0.08, 0.22); c.lineTo(-0.05, -0.1); c.lineTo(0.05, -0.1); c.lineTo(0.08, 0.22); c.closePath(); c.moveTo(-0.07, -0.1); c.lineTo(0, -0.2); c.lineTo(0.07, -0.1); c.stroke(); st(); },
     merchantcard: () => { F("#fff6e0", () => rr(-0.36, -0.22, 0.72, 0.44, 0.04)); M("crab", -0.16, 0, 0.42); c.lineWidth = 0.02; for (const y of [-0.06, 0.02, 0.1]) { c.beginPath(); c.moveTo(0.04, y); c.lineTo(0.28, y); c.stroke(); } st(); },
+    seaegg: () => { F("#f6ecd2", () => ell(0, 0.02, 0.26, 0.34)); c.fillStyle = "#e0a86a"; for (const [x, y, r] of [[-0.08, -0.12, 0.05], [0.1, 0.04, 0.06], [-0.06, 0.16, 0.04], [0.12, -0.18, 0.03]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } c.fillStyle = "rgba(255,255,255,.6)"; c.beginPath(); ell(-0.1, -0.16, 0.05, 0.08, -0.4); c.fill(); },
+    seahorsecharm: () => { F("#ffb36b", () => { c.moveTo(0.04, -0.36); c.quadraticCurveTo(0.26, -0.3, 0.16, -0.1); c.quadraticCurveTo(0.3, 0.12, 0.06, 0.22); c.quadraticCurveTo(-0.1, 0.3, -0.02, 0.4); c.quadraticCurveTo(-0.2, 0.3, -0.08, 0.14); c.quadraticCurveTo(-0.16, -0.04, -0.06, -0.14); c.quadraticCurveTo(-0.18, -0.24, 0.04, -0.36); }); eye(0.08, -0.24, 0.04); FX.spark(); st(); },
+    cavecrystal: () => { c.save(); c.shadowColor = "#7ff"; c.shadowBlur = 0.2; F("#8fe3ff", () => poly([[0, -0.4], [0.16, -0.1], [0.1, 0.34], [-0.1, 0.34], [-0.16, -0.1]])); c.restore(); st(); F("#c9f4ff", () => poly([[0, -0.4], [0.05, -0.1], [0, 0.34], [-0.1, 0.34], [-0.16, -0.1]])); F("#5cc0e8", () => poly([[0.2, 0.0], [0.3, 0.12], [0.26, 0.34], [0.14, 0.34]])); },
+    teddy: () => { for (const x of [-0.2, 0.2]) F("#a8713f", () => c.arc(x, -0.26, 0.09, 0, 7)); F("#a8713f", () => ell(0, 0.16, 0.24, 0.22)); F("#b98250", () => c.arc(0, -0.12, 0.2, 0, 7)); F("#e8c9a0", () => ell(0, -0.06, 0.08, 0.06)); c.fillStyle = L; for (const x of [-0.07, 0.07]) { c.beginPath(); c.arc(x, -0.16, 0.025, 0, 7); c.fill(); } c.beginPath(); c.arc(0, -0.08, 0.022, 0, 7); c.fill(); },
+    diploma: () => { F("#fff6e0", () => rr(-0.34, -0.22, 0.68, 0.44, 0.03)); c.lineWidth = 0.02; for (const y of [-0.1, -0.02, 0.06]) { c.beginPath(); c.moveTo(-0.24, y); c.lineTo(0.16, y); c.stroke(); } st(); F("#e8463a", () => c.arc(0.2, 0.12, 0.08, 0, 7)); F("#e8463a", () => poly([[0.16, 0.18], [0.12, 0.34], [0.2, 0.28], [0.26, 0.34], [0.24, 0.18]])); },
+    whalesong: () => { F("#3d5a80", () => { c.moveTo(-0.38, 0.1); c.quadraticCurveTo(-0.2, -0.2, 0.14, -0.08); c.lineTo(0.3, -0.24); c.lineTo(0.26, 0.0); c.lineTo(0.38, 0.12); c.lineTo(0.16, 0.06); c.quadraticCurveTo(-0.1, 0.26, -0.38, 0.1); }); F("#9fb4c9", () => { c.moveTo(-0.34, 0.12); c.quadraticCurveTo(-0.12, 0.22, 0.12, 0.06); c.quadraticCurveTo(-0.1, 0.16, -0.34, 0.12); }); eye(-0.24, 0.02, 0.03); FX.notes(); st(); },
+    walrusmedal: () => { F("#3a6fd8", () => poly([[-0.14, -0.4], [0.0, -0.1], [0.14, -0.4]])); F("#f0b429", () => c.arc(0, 0.1, 0.24, 0, 7)); F("#ffd66b", () => c.arc(0, 0.1, 0.15, 0, 7)); FX.spark(); st(); },
+    snowcrystal: () => { c.strokeStyle = "#eaf6ff"; c.lineWidth = 0.06; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 0.36, Math.sin(a) * 0.36); c.moveTo(Math.cos(a) * 0.2, Math.sin(a) * 0.2); c.lineTo(Math.cos(a + 0.5) * 0.28, Math.sin(a + 0.5) * 0.28); c.moveTo(Math.cos(a) * 0.2, Math.sin(a) * 0.2); c.lineTo(Math.cos(a - 0.5) * 0.28, Math.sin(a - 0.5) * 0.28); c.stroke(); } st(); F("#bfe6ff", () => c.arc(0, 0, 0.06, 0, 7)); },
+    snowglobe: () => { M("jar", 0, 0.02, 1); c.fillStyle = "#fff"; for (const [x, y] of [[-0.1, -0.06], [0.08, 0.02], [-0.02, 0.12], [0.12, -0.12], [-0.12, 0.14], [0.02, -0.16]]) { c.beginPath(); c.arc(x, y, 0.03, 0, 7); c.fill(); } M("snowcrystal", 0, 0.04, 0.4); },
+    friendbracelet: () => { const cols = ["#b07ad8", "#ffb36b", "#7cc8f2", "#ff6b81", "#8fd18b"]; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5; F(cols[i % 5], () => c.arc(Math.cos(a) * 0.26, Math.sin(a) * 0.2, 0.07, 0, 7)); } },
+    racemedal: () => { F("#e8463a", () => poly([[-0.14, -0.4], [0.0, -0.1], [0.14, -0.4]])); F("#cfd6dd", () => c.arc(0, 0.1, 0.24, 0, 7)); F("#6f8fae", () => { c.moveTo(-0.14, 0.12); c.quadraticCurveTo(0, 0.0, 0.14, 0.08); c.lineTo(0.16, 0.0); c.lineTo(0.14, 0.14); c.quadraticCurveTo(0, 0.2, -0.14, 0.12); }); },
     // шапки и аксесоари (вместо емоджи)
     h_beanie: () => { F("#e8463a", () => { c.moveTo(-0.34, 0.2); c.quadraticCurveTo(-0.32, -0.3, 0, -0.3); c.quadraticCurveTo(0.32, -0.3, 0.34, 0.2); c.closePath(); }); F("#f6efe6", () => rr(-0.38, 0.12, 0.76, 0.14, 0.05)); F("#f6efe6", () => c.arc(0, -0.34, 0.1, 0, 7)); c.lineWidth = 0.02; for (const x of [-0.18, 0, 0.18]) { c.beginPath(); c.moveTo(x, -0.24); c.lineTo(x, 0.1); c.stroke(); } st(); },
     h_straw: () => { F("#e8c35a", () => ell(0, 0.14, 0.44, 0.12)); F("#f0d478", () => { c.moveTo(-0.22, 0.12); c.quadraticCurveTo(-0.22, -0.24, 0, -0.24); c.quadraticCurveTo(0.22, -0.24, 0.22, 0.12); c.closePath(); }); F("#e86a8a", () => rr(-0.22, 0.0, 0.44, 0.08, 0.02)); },
@@ -1506,6 +1517,7 @@ function pickFloor(id, by) {
   const it = ti >= 0 ? S.trash.splice(ti, 1)[0] : S.parts.splice(pi, 1)[0];
   const h = floorHits.find(f => f.id === id);
   addMat(it.k); poof(it.x, ti < 0, h && h.x, h && h.y); dirty = true;
+  if (["weed", "seagrass", "kelp"].includes(it.k)) S.track.weeds = (S.track.weeds || 0) + 1;
   if (!quietPick) flyToChest(it.k, h ? h.x : it.x * W, h ? h.y : H * 0.86);
   if (by === "me") { S.lastCare = Date.now(); if (ti >= 0) { S.track.clean++; td("clean"); S.mood = clamp(S.mood + 4); if (++cleanN === 4) note("cleanday", ["Днес изчисти цялото дъно. Мисля, че е тайно перфекционист като мен.", "Махна толкова боклуци днес! Водата е синя, а аз съм щастлив."]); } }
   return { it, junk: ti >= 0 };
@@ -3161,7 +3173,7 @@ function afterLoad() {
 }
 
 // ---------- Изглед ----------
-const PAGE_V = 54;
+const PAGE_V = 55;
 document.getElementById("ver").textContent = "v" + PAGE_V + (window.Octo && Octo.V === PAGE_V ? "" : " ⚠️");
 const $ = id => document.getElementById(id);
 const AGE = "adult";
@@ -3257,7 +3269,7 @@ function sellStack(k, n) {
 function fillSheet(kind) {
   const sh = $("sheet");
   sh.classList.toggle("airy", kind === "stats");
-  sh.classList.toggle("wood", ["bag", "cab", "lib", "family", "album", "cook"].includes(kind));
+  sh.classList.toggle("wood", ["bag", "cab", "lib", "family", "album", "cook", "garden"].includes(kind));
   sh.classList.toggle("paper", ["notify", "letter", "ransom", "krill"].includes(kind));
   sh.classList.toggle("bare", kind === "journal");
   const head = (title, extra = "") => `<h2>${title} <span>${extra}<button class="x" id="sx">✕</button></span></h2>`;
@@ -3283,7 +3295,7 @@ function fillSheet(kind) {
       const nope = S.nope || [];
       h += `<div class="sub grp">✗ Не работи</div>` + (nope.length ? `<ul class="journal">${nope.slice(-40).reverse().map(x => { const [m, r] = x.includes(":") ? x.split(":") : ["", x]; return `<li>${m && HOW[m] ? HOW[m].i + " " : ""}${r.split("+").map(k => elI(k) + " " + esc(elN(k))).join(" + ")}: нищо</li>`; }).join("")}</ul>` : `<div class="sub">Още нищо не се е провалило. Подозрително.</div>`);
     } else if (libTab === "shelf") {
-      const own = SHOP.filter(b => (S.lib || []).includes(b.id)), shop = SHOP.filter(b => !(S.lib || []).includes(b.id));
+      const own = SHOP.filter(b => (S.lib || []).includes(b.id)), shop = SHOP.filter(b => !(S.lib || []).includes(b.id) && bookVisible(b));
       const COLS = ["#b5473a", "#3a6ea5", "#4f8a4b", "#8a5a9e", "#c9902e", "#2f7f86", "#a8553f", "#5a5fa8", "#7a8a3a", "#a83a66", "#3f5f3a"];
       const spine = (b, shopB) => { const i = SHOP.indexOf(b), hh = 78 + (i * 37) % 30, read = (S.libRead || []).includes(b.id);
         return `<span class="spine${libPick === b.id ? " sel" : ""}" data-b="${b.id}" style="height:${hh}%;background:${COLS[i % COLS.length]}"><em>${esc(b.n)}</em>${read ? "<i>✓</i>" : ""}${shopB ? `<u>◉${b.p}</u>` : ""}</span>`; };
@@ -3458,6 +3470,12 @@ function fillSheet(kind) {
     if (!guest && role === "keeper") { const p = performance.now(); guest = { k: "crab", lines: [["g", pick(["Щрак-щрак! Какво ще бъде днес?", "Пресна стока от далечни рифове!", "За теб: специална цена. Почти."])]], at: p, i: -1, line: null, end: p + 9000, story: "shopvisit" }; }
     sh.innerHTML = shopHtml(head);
     sh.querySelectorAll(".buyk").forEach(b => b.onclick = () => shopBuy(b.dataset.k, +b.dataset.p));
+    sh.querySelectorAll(".ordk").forEach(b => b.onclick = () => shopOrder(b.dataset.k, +b.dataset.p));
+  } else if (kind === "garden") {
+    sh.innerHTML = gardenHtml(head);
+    sh.querySelectorAll(".gpl").forEach(b => b.onclick = () => gardenDo("plant", +b.dataset.i, b.dataset.k));
+    sh.querySelectorAll(".gsn").forEach(b => b.onclick = () => gardenDo("snail", +b.dataset.i));
+    sh.querySelectorAll(".gha").forEach(b => b.onclick = () => gardenDo("harvest", +b.dataset.i));
   } else if (kind === "ransom" || kind === "krill") {
     sh.innerHTML = krillHtml(head, kind); krillPanel(kind);
   } else if (kind === "album") {
@@ -3521,10 +3539,11 @@ function ringItems() {
   if (role !== "keeper") return [];
   if (ringPage === "bplay") return [["back", "↩️", "Назад"], ["g_bubbles", "🫧", "Мехурчета"], ["g_peek", "🙈", "Ку-ку"], ["g_fish", "🐟", "Рибка"]];
   if (isBaby() && ringPage === "main") return [["bottle", "🍼", "Шише"], ["e🤗", "🤗", "Погали"], ["bplay", "🎈", "Игри"], ...(S.cry ? [["paci", "👶", "Биберон"]] : []), S.asleep ? ["wake", "☀️", "Събуди"] : ["sleep", "😴", "Нани"]];
+  if (ringPage === "playp") return [["back", "↩️", "Назад"], ["play", "🙈", "Криеница"], ...(actOn("hidek") ? [["hidek", elI("pearl"), "Скрий нещо"]] : []), ...(actOn("fish") ? [["fish", elI("magrod"), "Риболов"]] : [])];
   if (ringPage === "food") { const made = Object.keys(S.mat).filter(k => cnt(k) > 0 && EDIBLE[k] && EL[k] && !LIVING.has(k));
     return [["back", "↩️", "Назад"],
       ...made.map(k => ["f:" + k, elI(k), `${elN(k)} ×${cnt(k)}`]), ...(made.length ? [] : [["nofood", "🫙", "Няма храна"]]), ...(S.found.some(c => EDIBLE[c]) ? [["cook", "📖", "Рецепти"]] : [])]; }
-  return [["food", "🍕", "Нахрани"], ...(S.stage !== "baby" ? [["desk", "🛠️", S.desk ? "Махни масата" : "Маса"]] : []), ["e🤗", "🤗", "Погали"], ["play", "🙈", "Играй"], ["read", "📕", "Чети"], ...(S.hurt && !S.plaster ? [["plaster", "🩹", `Пластир ◉${PLASTER_P}`]] : []), S.asleep ? ["wake", "☀️", "Събуди"] : ["sleep", "😴", "Сън"]];
+  return [["food", "🍕", "Нахрани"], ...(S.stage !== "baby" ? [["desk", "🛠️", S.desk ? "Махни масата" : "Маса"]] : []), ["e🤗", "🤗", "Погали"], ["play", "🙈", "Играй"], ["read", "📕", "Чети"], ...(actOn("garden") ? [["garden", elI("claypot"), "Градинка"]] : []), ...(S.hurt && !S.plaster ? [["plaster", "🩹", `Пластир ◉${PLASTER_P}`]] : []), S.asleep ? ["wake", "☀️", "Събуди"] : ["sleep", "😴", "Сън"]];
 }
 function openRing() {
   if (!inGame || sheetKind || !S.hatched || role !== "keeper") return;
@@ -3599,6 +3618,10 @@ function ringAction(id) {
   if (id === "back") { ringPage = "main"; return paintRing(); }
   if (["lib", "bag", "stats", "family", "journal"].includes(id)) return openSheet(id);
   if (id === "read") { closeRing(); return readBook(); }
+  if (id === "play" && ringPage === "main" && (actOn("fish") || actOn("hidek"))) { ringPage = "playp"; return paintRing(); }
+  if (id === "fish") { closeRing(); return startFish(); }
+  if (id === "hidek") { closeRing(); return startHideK(); }
+  if (id === "garden") return openSheet("garden");
   if (id === "play") { closeRing(); if (moody() && Math.random() < 0.6) { sulkFace = performance.now(); return say("", pick(["Криеница? Не съм на пет. Скучно е.", "Не ми се играе. Остави ме."])); } return playHide(); }
   if (id === "full") { closeRing(); return toggleFull(); }
   if (id === "logout") { closeRing(); return logout(); }
@@ -4424,6 +4447,7 @@ function drawGuest(t, s) {
   const x = Math.min(R.cx + R.rw * 0.05, W - 50 * s), y = R.top + sz * 0.5 - up * sz * 0.85 + Math.sin(t * 2) * 3;
   g.save(); g.beginPath(); g.rect(0, 0, W, R.top + 14); g.clip();            // показва се само над камъка
   if (guest.art) paintEl(g, guest.art, x, y, sz * 1.1);
+  else if (guest.sea) drawSeaOne(g, guest.sea, x, y, sz * (guest.sea === "whale" ? 1.7 : 0.95), t, -1);
   else if (guest.octo) Octo.draw(g, { x, y: y + sz * 0.55, s: sz / 330, age: "adult", mode: "idle", t, st: {}, style: STYLE, skin: guest.octo, dir: -1 });
   else drawCreature(guest.k, x, y, sz / 90 * (guest.small ? 0.6 : 1), t);
   g.restore();
@@ -5296,7 +5320,9 @@ const GHOST_MOVES = [["circle", "🌀 Обикаля около него"], ["cl
 // ---------- Сюжети (всеки се пуска по свой начин) ----------
 const sto = id => { S.sto = S.sto || {}; return S.sto[id] = S.sto[id] || { s: 0 }; };
 const STORIES = [["granny", "Писмата на баба октоподка"], ["stars", "Бягащата звезда"], ["captain", "Капитан Костенурка"], ["choir", "Нощният хор на медузите"],
-  ["neighbor", "Съседът под камъка"], ["reef", "Болният риф"], ["rival", "Съперницата Октавия"], ["future", "Загадъчният „Т.“"], ["postman", "Изгубеният пощальон"], ["gstory", "Историята на духа"], ["merchant", "Търговецът Щипко"]];
+  ["neighbor", "Съседът под камъка"], ["reef", "Болният риф"], ["rival", "Съперницата Октавия"], ["future", "Загадъчният „Т.“"], ["postman", "Изгубеният пощальон"], ["gstory", "Историята на духа"], ["merchant", "Търговецът Щипко"],
+  ["books", "Новите книги"], ["egg", "Чуждото яйце"], ["cave", "Пещерата зад водораслите"], ["storm", "Бурята"], ["school", "Училището на рибките"], ["whale", "Песента на кита"],
+  ["watch", "Чий е часовникът"], ["birthday", "Рождени дни"], ["winter", "Зимата"], ["octfriend", "Октавия приятелка"], ["dolphin", "Състезание с делфин"]];
 const STORY_ITEMS = {
   grannymap: ["🗺️", "Бабината карта", 4, "part", 40, "Нарисувана с мастило от сепия. Брой водораслите отляво."],
   grannychest: ["📦", "Бабиното сандъче", 4, "part", 10, "Старо и тежко. Ключалката е във формата на пипало."],
@@ -5308,10 +5334,24 @@ const STORY_ITEMS = {
   trophy: ["🏆", "Купата на изобретателя", 4, "made", 200, "Спечелена срещу Октавия. Три на нула. Е, почти."],
   futureletter: ["✉️", "Писмо от бъдещето", 4, "part", 90, "Подписано само с „Т.“. Хартията е от утре."],
   ghostblueprint: ["📐", "Чертежът на духа", 4, "part", 110, "Намерен под пясъка. Нарисуван е фар, който свети в отвъдното."],
-  merchantcard: ["📇", "Визитката на Щипко", 3, "part", 5, "Щракни и Щипко идва. Пише го отзад с дребни буквички."] };
+  merchantcard: ["📇", "Визитката на Щипко", 3, "part", 5, "Щракни и Щипко идва. Пише го отзад с дребни буквички."],
+  seaegg: ["🥚", "Чуждо яйце", 3, "part", 5, "Падна отгоре. Топло е и понякога мърда."],
+  seahorsecharm: ["🐴", "Люспа от морско конче", 4, "made", 90, "Подарък от таткото на малкото конче. Да ги помниш."],
+  cavecrystal: ["💎", "Кристал от пещерата", 4, "part", 120, "Свети синьо в тъмното. Намерен в дъното на пещерата."],
+  teddy: ["🧸", "Мечето на моряк Боби", 4, "part", 20, "Мокро, меко и малко изтъркано. Обича да е с някого."],
+  diploma: ["📜", "Свидетелство за учител", 4, "made", 100, "Дадено от рибките на рифа. Подписано с перки."],
+  whalesong: ["🐋", "Песента на кита", 4, "made", 160, "Най-ниската и най-голямата песен в морето. Когато е пусната, бучи тихо."],
+  walrusmedal: ["🏅", "Медалът на морския лъв", 4, "part", 130, "За честност. Старият морски лъв го е пазил сто години."],
+  snowcrystal: ["❄️", "Снежинка, която не се топи", 3, "part", 30, "Падна отгоре през зимата. Студена е, но не се топи."],
+  snowglobe: ["🫙", "Буркан със сняг", 4, "made", 90, "Разклатиш ли го, вътре вали сняг."],
+  friendbracelet: ["📿", "Гривна на приятелството", 4, "made", 110, "От Октавия. Мъниста в цветовете на двамата."],
+  racemedal: ["🥈", "Медал от състезанието", 4, "made", 100, "Спечелен срещу делфин. Два пъти!"] };
 for (const [k, v] of Object.entries(STORY_ITEMS)) { EL[k] = v.slice(0, 5); GEN.DESC[k] = v[5]; }
 Object.assign(ACTS, { starquarium: "Звездите светят около него нощем.", jellysong: "Тихо пее песента на медузите.", trophy: "Стои и блести. Октавия би ревнувала." });
 LIGHTS.push("starquarium"); MUSIC.push("jellysong");
+Object.assign(ACTS, { cavecrystal: "Свети синьо около него нощем.", whalesong: "Бучи тихо песента на кита.", seahorsecharm: "Блести и напомня за кончето.", diploma: "Виси гордо. Учителят е тук.", walrusmedal: "Блести. За честност.", snowglobe: "Вътре вали сняг.", friendbracelet: "Напомня му за Октавия.", racemedal: "Блести. Делфинът още не вярва." });
+LIGHTS.push("cavecrystal"); MUSIC.push("whalesong");
+REC.push(["jar", "snowcrystal", "snowglobe"]); RECIPE[recKey("jar", "snowcrystal")] = "snowglobe";
 let lastStoryTick = 0;
 function sGift(k, n, why) { for (let i = 0; i < n; i++) addMat(k); flyToChest(k, W * 0.5, H * 0.6); gotPop(k, why); log("🎁 " + why); dirty = true; }
 function sLetter(id, text, react) { if (S.letter) return false; S.letter = { x: rnd(0.3, 0.55), story: [text, react], sid: id }; log("🍾 На дъното има бутилка с писмо."); dirty = true; save(); return true; }
@@ -5361,6 +5401,7 @@ function storyGuestDone(id) {
     if (free.length) { const h = pick(free); S.hats = [...new Set([...(S.hats || []), h])]; log(`🎁 Пощальонът донесе ${HATS[h][1].toLowerCase()}!`); }
     sGift(pick(rarePool()), 1, "Пощальонът се върна и донесе двоен подарък!"); S.pearls += 20; }
   if (id === "merchant") { const T = sto("merchant"); T.s = 1; T.d = 1; sGift("merchantcard", 1, "Щипко остави визитката си!"); setTimeout(() => say("", "Сега мога да викам Щипко, когато поискам! Иконката му е отстрани.", 7000), 2000); render(); }
+  storyGuestDone2(id);
   save();
 }
 function storyLetterRead(id) {
@@ -5368,6 +5409,7 @@ function storyLetterRead(id) {
   if (id === "granny") { const T = sto("granny"); T.s++; T.at = now; if (T.s === 5) sGift("grannymap", 1, "Бабината карта!"); }
   if (id === "future") { const T = sto("future"); T.s++; T.at = now; if (T.s <= 4 && T.next) { T.k = T.next; T.day = tomorrow(); T.fell = 0; T.next = null; }
     if (T.s >= 5) { T.d = 1; sGift("futureletter", 1, "Писмо от бъдещето!"); pdiary("Получих писмо от бъдещето. Подписано е с „Т.“. Знам кой е. Не казвам. Пазя го в сандъка."); } }
+  storyLetterRead2(id);
   save();
 }
 function gstoryEnd(GS) {                            // последната глава: оставя трите неща за фара
@@ -5499,6 +5541,7 @@ function storyTick(p, now, force) {
   if (!M.s && (S.found.length >= 15 || (S.track.sold || 0) >= 5) && here && awake) sGuest("crab", [["g", "Щрак-щрак! Добър ден, съседе! Аз съм Щипко, търговец."], ["o", "Търговец? Тук? На дъното?"],
     ["g", "Чух, че тук се правят чудни изобретения. И че се продават неща."], ["o", "Понякога. Най-вече подредени боклуци."], ["g", "Подредени! Обожавам подредени клиенти. Нося храна и редки неща от далечни рифове…"],
     ["o", "Редки неща? Колко редки?"], ["g", "Толкова, че и аз не знам откъде са. Ето ти визитката ми. Щракни и идвам."], ["o", "Визитка! Ще я пазя на най-видното място."]], "merchant");
+  storyTick2(here, now, hr, awake);
   dirty = true;
 }
 // магазинът на Щипко: стоката се сменя на всеки 6 часа
@@ -5515,7 +5558,7 @@ function shopStock() {
 function shopHtml(head) {
   const { win, list } = shopStock(), bought = S.shopBought && S.shopBought.win === win ? S.shopBought.ks : [];
   return head("🦀 Щипко", `<b class="cash">${money(S.pearls)}</b> `) + `<div class="sub">Щрак-щрак! Стоката се сменя всеки ден по няколко пъти.</div><div class="cab">` +
-    list.map(([k, pr, rare]) => { const sold = bought.includes(k); return `<div class="gd${sold ? " zero" : ""}${rare ? " on" : ""}"><span style="--tc:${tierOf(k)[1]}">${elI(k)}</span><b>${esc(elN(k))}</b><small>${rare ? "★ много рядко" : EDIBLE[k] ? "храна" : "от дъното"}</small><small class="rc">◉ ${pr}</small>${role === "keeper" ? `<button class="tg buyk" data-k="${k}" data-p="${pr}" ${sold || S.pearls < pr ? "disabled" : ""}>${sold ? "Купено" : "Купи"}</button>` : ""}</div>`; }).join("") + `</div>`;
+    list.map(([k, pr, rare]) => { const sold = bought.includes(k); return `<div class="gd${sold ? " zero" : ""}${rare ? " on" : ""}"><span style="--tc:${tierOf(k)[1]}">${elI(k)}</span><b>${esc(elN(k))}</b><small>${rare ? "★ много рядко" : EDIBLE[k] ? "храна" : "от дъното"}</small><small class="rc">◉ ${pr}</small>${role === "keeper" ? `<button class="tg buyk" data-k="${k}" data-p="${pr}" ${sold || S.pearls < pr ? "disabled" : ""}>${sold ? "Купено" : "Купи"}</button>` : ""}</div>`; }).join("") + `</div>` + orderHtml();
 }
 function shopBuy(k, pr) {
   const { win } = shopStock(); if (!S.shopBought || S.shopBought.win !== win) S.shopBought = { win, ks: [] };
@@ -5525,7 +5568,7 @@ function shopBuy(k, pr) {
 }
 function storyStatus() {                             // за vasko: докъде са сюжетите
   const T = (S && S.sto) || {};
-  return STORIES.map(([id, n]) => { const x = T[id]; const st2 = !x || !x.s ? "още не е почнал" : x.d ? "✓ завършен" : `в ход (стъпка ${x.s})`;
+  return STORIES.map(([id, n]) => { const x = T[id]; const st2 = id === "birthday" ? (x && x.s ? `празнувал ${x.s}` : "още не") : !x || !x.s ? "още не е почнал" : x.d ? "✓ завършен" : `в ход (стъпка ${x.s})`;
     return `<li><b>${esc(n)}</b>: ${st2}${id === "rival" && x && x.c && !x.d ? ` · цел: ${esc(elN(x.c))}, ${x.w || 0} победи` : ""}${id === "neighbor" && x && x.n ? ` · нахранен ${x.n} пъти` : ""}</li>`; }).join("");
 }
 function drawReef(t) {                               // болният риф: бледи корали; оздравял: свети нощем
@@ -5535,6 +5578,244 @@ function drawReef(t) {                               // болният риф: �
   else if (night(Date.now()) || (S.asleep && new Date().getHours() >= 20)) for (let i = 0; i < 9; i++) { const x = R.cx + (i / 8 - 0.5) * R.rw, y = R.base - 6 - (i % 3) * 8, a = 0.5 + 0.5 * Math.sin(t * 2 + i);
     g.globalAlpha = a; g.shadowColor = "#7ff"; g.shadowBlur = 14; g.fillStyle = i % 2 ? "#ff9ad5" : "#9ff7ff"; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); }
   g.restore();
+}
+// ---------- v55: нови сюжети и действия ----------
+const NEW_BOOK_IDS = ["b_rope", "b_clay", "b_coco", "b_tea", "b_sleep", "b_watch", "b_spy", "b_magnet", "b_paint", "b_ship", "b_feast", "b_clean", "b_treasure"];
+const bookVisible = b => !NEW_BOOK_IDS.includes(b.id) || (S.bookIn || []).includes(b.id);
+const actOn = k => !!(S && S.acts && S.acts[k]);
+const pickN = (arr, n) => { const a = arr.slice(), out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return out; };
+function unlockAct(k, line, lg) { if (actOn(k)) return; S.acts = { ...(S.acts || {}), [k]: Date.now() }; say("", line, 9000); log("✨ " + lg); dirty = true; save(); }
+function albumAdd(id) { S.album = S.album || {}; if (SEA[id] && !S.album[id]) { S.album[id] = { t: Date.now(), n: 1 }; S.albumNew = (S.albumNew || 0) + 1; } }
+function storyTick2(here, now, hr, awake) {
+  const today = new Date().toDateString(), yest = new Date(now - 864e5).toDateString();
+  if (here && S.visitDay !== today) { S.dayStreak = S.visitDay === yest ? (S.dayStreak || 0) + 1 : 1; S.visitDay = today; }
+  gardenTick(now);
+  const free = here && awake && !guest;
+  // отключване на новите действия (постепенно и от изобретенията)
+  if (here && awake) {
+    if (!actOn("fish") && (cnt("magrod") || placed("magrod"))) unlockAct("fish", "С магнитната въдица мога да ловя неща от дъното! Докосни ме, после „Играй“.", "Ново: риболов с магнитната въдица.");
+    else if (!actOn("garden") && (S.found.includes("claypot") || cnt("claypot"))) unlockAct("garden", "Глинените гърнета ще станат градинка на камъка! Ще садя водорасли и корали.", "Ново: градинка на камъка.");
+    else if (!actOn("hidek") && (S.track.hides || 0) >= 15) unlockAct("hidek", "Стига аз да се крия! Сега аз ще скрия нещо, а ти ще търсиш. Докосни ме, после „Играй“.", "Ново: Октонис крие неща.");
+  }
+  if (!actOn("order") && (S.track.bought || 0) >= 5 && free && sto("merchant").d) sGuest("crab", [["g", "Щрак-щрак! Ти си ми най-добрият клиент!"], ["g", "Ако ти трябва нещо специално, кажи ми. Ще го донеса от далечните рифове."], ["o", "Поръчки! Като истински магазин!"]], "orderun");
+  if (S.order && shopStock().win > S.order.win && free) sGuest("crab", [["g", "Щрак-щрак! Специална доставка!"], ["g", `Ето: ${elN(S.order.k).toLowerCase()}. Точно каквото поръча.`], ["o", "Благодаря, Щипко! Ти си най-бързият търговец."]], "order");
+  // новите книги идват с библиотекарката
+  const BK = sto("books");
+  if (!BK.s && ((S.libRead || []).length >= 15 || SHOP.filter(b => !NEW_BOOK_IDS.includes(b.id)).every(b => (S.lib || []).includes(b.id))) && free)
+    sGuest("turtle", [["g", "Добър ден! Аз съм Страница, библиотекарката на рифа."], ["o", "Библиотекарка! Обожавам библиотекарки!"], ["g", "Пристигна нова пратка книги от далечни морета. Цял сандък!"], ["g", "Ще ги подреждам в книжарницата по малко всеки ден. Първите вече са там."], ["o", "Нови книги! Тошик, хайде да видим!"]], "books");
+  if (BK.s === 1 && BK.day !== today && here && awake) { const rest = NEW_BOOK_IDS.filter(b => !(S.bookIn || []).includes(b)); BK.day = today;
+    if (rest.length) { S.bookIn = [...(S.bookIn || []), ...pickN(rest, Math.random() < 0.5 ? 1 : 2)]; say("", "В книжарницата има нови книги! Библиотекарката пак е идвала.", 6000); log("📚 Нови книги в книжарницата."); }
+    if (NEW_BOOK_IDS.every(b => (S.bookIn || []).includes(b))) { BK.s = 2; BK.d = 1; } }
+  // 1. чуждото яйце
+  const E = sto("egg");
+  if (!E.s && (S.dayStreak || 0) >= 5 && here && awake) { E.s = 1; E.at = now; sFloat("seaegg"); say("", "Яйце! Падна отгоре. Не е моето… Чие ли е?", 7000); log("🥚 На дъното падна чуждо яйце."); }
+  if (E.s === 1 && cnt("seaegg")) { E.s = 2; E.at = now; E.sl = S.sleeps || 0; say("", "Ще го пазя топло до възглавницата. Може би ще се излюпи!", 7000); pdiary("Намерих чуждо яйце. Пазя го до възглавницата. Чувствам се като татко. Или като батко."); }
+  if (E.s === 2 && !cnt("seaegg")) { E.s = 0; }
+  if (E.s === 2 && ((S.sleeps || 0) - E.sl >= 2 || now - E.at > 2 * 864e5) && free) { takeMat("seaegg"); E.s = 3;
+    sGuest("fish", [["o", "Яйцето се пука!"], ["g", "Пиу! Мама? Ти ли си мама?"], ["o", "Аз съм Октонис. Приятел. Може и малко мама."], ["g", "Пиу-пиу! Гладно съм!"], ["o", "Тошик, виж! Малко морско конче!"]], "egg", { sea: "seahorse", small: 1 }); }
+  if (E.s === 4 && now - E.at > 20 * 3600000 && free) sGuest("fish", [["g", "Здравей! Аз съм таткото на малкото конче."], ["o", "Таткото? Не мамата?"], ["g", "При морските кончета татковците носят бебетата. Изтървах яйцето в течението…"], ["g", "А ти си го пазил! Благодаря ти!"], ["o", "Беше ми приятно. Ще ми липсва."], ["g", "Вземи тази люспа. Да ни помниш."]], "egg", { sea: "seahorse" });
+  // 2. пещерата зад водораслите
+  const CV = sto("cave");
+  if (!CV.s && (S.track.weeds || 0) >= 25 && here && awake) { CV.s = 1; CV.at = now; say("", "Махнахме толкова водорасли… и зад тях се показа дупка! Пещера!", 8000); log("🕳️ Зад водораслите се показа пещера."); }
+  if (CV.s === 1 && free) { const lamp = LIGHTS.find(k => cnt(k) || placed(k));
+    if (lamp) { CV.s = 2; CV.at = now; say("", `Взимам ${elN(lamp).toLowerCase()} и влизам в пещерата! Ако не се върна… ще се върна.`, 8000); log("🕳️ Влезе в пещерата с лампа."); }
+    else if (now - (CV.hint || 0) > 3 * 3600000) { CV.hint = now; say("", "В пещерата е тъмно. Трябва ми нещо, което свети.", 7000); } }
+  if (CV.s === 2 && now - CV.at > 20 * MIN && here && awake) { CV.s = 3; CV.at = now; say("", "В пещерата по стените има рисунки! Октоподи, които строят… фар? И много звезди.", 9000); log("🕳️ В пещерата има стари рисунки."); pdiary("В пещерата има стари рисунки. Някой октопод е живял тук преди мен. Рисувал е фар. Ще се върна."); }
+  if (CV.s === 3 && now - CV.at > 60 * MIN && here && awake) { CV.s = 4; CV.d = 1; const R = rarePool(); addMat(pick(R)); addMat(pick(R)); sGift("cavecrystal", 1, "В дъното на пещерата има светещ кристал и две редки неща!"); log("🕳️ Изследва пещерата докрай."); }
+  // 3. бурята
+  const SM = sto("storm");
+  if (!SM.s && S.born && S.t - S.born > 14 * 1440 * MIN && S.found.length >= 30 && here && awake && Math.random() < 1 / 400) { SM.s = 1; SM.at = now; S.stormUntil = now + 12 * MIN;
+    say("", "Горе има буря! Водата се люлее! Дръж се!", 7000); log("⛈️ Горе на повърхността има буря."); for (let i = 0; i < 3; i++) setTimeout(() => sFloat(pickOther()), 4000 + i * 7000); }
+  if (SM.s === 1 && now - SM.at > 15 * MIN && here && sLetter("storm", "Здравей, който и да си! Казвам се моряк Боби. Бурята потопи корабчето ми, но аз съм добре, на малко островче. Изгубих само мечето си. Ако го видиш, пази го. Боби", "Моряк Боби! Добре е! Ще търся мечето му.")) SM.s = 2;
+  if (SM.s === 3 && now - SM.at > 2 * 3600000 && here && awake) { SM.s = 4; sFloat("teddy"); say("", "Нещо меко и мокро пада отгоре… Мечето на моряк Боби!", 7000); }
+  if (SM.s === 4 && cnt("teddy")) { SM.s = 5; SM.at = now; pdiary("Намерих мечето на моряк Боби. Спи до мен, докато разбера какво да правя."); }
+  if (SM.s === 5 && now - SM.at > 6 * 3600000 && here && sLetter("storm", "Скъпи приятелю под водата! Рибите ми казаха, че пазиш мечето ми. Задръж го, то обича да е с някого. Изпращам ти съкровища от острова. Боби", "Мога да задържа мечето! И има подарък!")) SM.s = 6;
+  // 4. училището на рибките
+  const SC = sto("school"), quotes = SHOP.filter(b => (S.libRead || []).includes(b.id) && b.q).flatMap(b => b.q.map(q => [b.n, q]));
+  if (!SC.s && (S.libRead || []).length >= 30 && free) sGuest("fish", [["g", "Здравейте, учителю Октонис!"], ["o", "Учителю? Аз?"], ["g", "Целият риф знае, че сте прочели тридесет книги! Ще ни учите ли?"], ["o", "Ще ви уча! Утре, в първия час!"]], "school");
+  if (SC.s >= 1 && SC.s <= 3 && !SC.d && free && hr >= 8 && hr <= 18 && SC.day !== today && quotes.length) { const [bn, q] = pick(quotes); SC.day = today;
+    sGuest("fish", [["g", "Добро утро, учителю!"], ["o", `Днешният урок е от книгата „${bn}“.`], ["o", q], ["g", pick(["Ооо! Записвам си!", "Не разбрах всичко, но звучи умно!", "Ще го кажа на мама!"])]], "school"); }
+  // 5. песента на кита
+  const WH = sto("whale"), nKey = new Date(now - 6 * 3600000).toDateString();
+  if (!WH.s && Object.keys(S.album || {}).length >= 90 && here && (hr >= 20 || hr < 6)) { WH.s = 1; WH.at = now; if (awake) say("", "Чуваш ли? Отдалеч пее някой… много, много голям.", 7000); log("🐋 Отдалеч се чу песен на кит."); }
+  if (WH.s === 1 && now - WH.at > 8 * 3600000 && free) sGuest("fish", [["g", "Здравей! Аз съм делфин. Нося вест от кита."], ["o", "От кита? Онзи, който пееше?"], ["g", "Тъжен е. Изгубил е песента на малкото си. Само музика може да я извика."], ["o", "Музика! Ще пусна музика цяла нощ!"]], "whale", { sea: "dolphin" });
+  if (WH.s === 2 && (hr >= 21 || hr < 5) && placedAny(MUSIC) && WH.nk !== nKey) { WH.nk = nKey; WH.s = 3; WH.at = now; }
+  if (WH.s === 2 && free && hr >= 17 && hr <= 22 && !placedAny(MUSIC) && now - (WH.hint || 0) > 4 * 3600000) { WH.hint = now; say("", "Довечера трябва да свири музика. Заради кита.", 6000); }
+  if (WH.s === 3 && free && hr >= 7 && hr < 21 && now - WH.at > 30 * MIN) sGuest("fish", [["g", "…Ммммммооо…"], ["o", "Китът! Толкова е голям!"], ["g", "Чух музиката ти цяла нощ. И в нея, тихичко, песента на малкото ми."], ["g", "Сега знам къде е. Благодаря ти, малки октоподе."], ["g", "Вземи моята песен. За спомен."]], "whale", { sea: "whale" });
+  // 6. чий е часовникът
+  const WT = sto("watch");
+  if (!WT.s && cnt("pocketwatch") && here && awake) { WT.s = 1; WT.at = now; say("", "Джобен часовник! Отзад пише: „На моя приятел, от М.“ Чий ли е?", 8000); log("⌚ Намери джобен часовник с надпис."); }
+  if (WT.s === 1 && now - WT.at > 2 * 3600000 && free) sGuest("turtle", [["o", "Капитане, твой ли е този часовник?"], ["g", "Не, малкия. Аз меря времето по звездите."], ["g", "Питай стария омар. Той познава всички на рифа."]], "watch");
+  if (WT.s === 2 && now - WT.at > 3 * 3600000 && free) sGuest("lobster", [["o", "Омаре, чий е този часовник?"], ["g", "Тик-так… Знам го! На стария морски лъв от северния риф."], ["g", "Но той почти не вижда вече. Без лупа няма да го познае."], ["o", "Лупа! Ще намеря или ще направя лупа."]], "watch");
+  if (WT.s === 3 && free && now - (WT.last || 0) > 30 * MIN) { WT.last = now;
+    if (cnt("magnifier") && cnt("pocketwatch")) { takeMat("magnifier"); takeMat("pocketwatch"); WT.give = 1; sGuest("seal", [["g", "Ар-ар! Кой вика стария морски лъв?"], ["o", "Нося ти нещо. И лупа, за да го видиш."], ["g", "Моят часовник! Подарък от жена ми, отпреди сто години!"], ["g", "Ти си честен октопод. Вземи моя медал."]], "watch", { sea: "sealion" }); }
+    else if (now - (WT.hint || 0) > 4 * 3600000) { WT.hint = now; say("", cnt("pocketwatch") ? "Трябва ми лупа за стария морски лъв." : "Къде ми е часовникът на морския лъв? Трябва ми пак.", 6000); } }
+  // 7. рожден ден (всеки месец от излюпването)
+  const BD = sto("birthday");
+  if (S.born && free) { const mo = Math.floor((S.t - S.born) / (30 * 864e5));
+    if (mo >= 1 && (BD.n || 0) < mo && BD.day !== today) { BD.n = mo; BD.day = today; BD.g = 0; BD.s = (BD.s || 0) + 1; BD.next = now + 20 * MIN;
+      say("", `Днес имам рожден ден! Ставам на ${mo} ${mo === 1 ? "месец" : "месеца"}!`, 8000); log("🎂 Рожден ден!"); pdiary(`Днес имам рожден ден. ${mo} ${mo === 1 ? "месец" : "месеца"} на дъното. Най-хубавите месеци.`); } }
+  if (BD.day === today && (BD.g || 0) < 3 && free && now > (BD.next || 0)) { const G3 = [["crab", "Честит рожден ден, съседе! Нося ти нещо от под камъка."], ["fish", "Честит рожден ден! Цялото ято ти пее: ла-ла-ла!"], ["turtle", "Честит рожден ден, моряко! Сто години да живееш, като мен."]][BD.g];
+    BD.next = now + 40 * MIN; sGuest(G3[0], [["g", G3[1]], ["o", "Благодаря! Толкова е хубаво, че дойде!"]], "birthday", G3[0] === "crab" ? { small: 1 } : {}); }
+  // 8. зимата
+  const WI = sto("winter"), mon = new Date().getMonth(), winter = mon === 11 || mon <= 1;
+  if (winter && !WI.s && here && awake) { WI.s = 1; WI.at = now; say("", "Брр! Горе е замръзнало и водата е по-студена. Зима е!", 7000); log("❄️ Дойде зимата."); }
+  if (WI.s === 1 && winter && now - WI.at > 3600000 && here && awake) { WI.s = 2; sFloat("snowcrystal"); say("", "Отгоре падна снежинка… и не се топи! Вълшебна е!", 7000); }
+  if (WI.s === 2 && cnt("snowcrystal")) { WI.s = 3; WI.at = now; S.future = [...(S.future || []), { a: "snowcrystal", b: "jar", src: "зимата" }].slice(-30); say("", "Ако сложа снежинката в буркан… ще вали сняг вътре! Записах го в тетрадката.", 7000); }
+  if (WI.s === 3 && winter && free && now - (WI.last || WI.at) > 3 * 3600000) { WI.last = now; const food = Object.keys(S.mat).find(k => cnt(k) && EDIBLE[k] && !YUCK.includes(k) && !LIVING.has(k));
+    if (food) { takeMat(food); WI.fed = food; }
+    sGuest("fish", [["g", "Брр! Къде съм? Къде е ледът ми?"], ["o", "Пингвин! Тук, на дъното?"], ["g", "Течението ме довлече. Гладен съм…"], ...(food ? [["o", `Заповядай, ${elN(food).toLowerCase()}!`], ["g", "Мерси! Вземи шапката ми. На теб ще ти трябва повече."]] : [["o", "Нямам храна… Ела пак, ще намеря нещо!"]])], "winter", { sea: "penguin" }); }
+  // 9. Октавия приятелка
+  const OF = sto("octfriend"), RVd = sto("rival");
+  if (!OF.s && RVd.d && now - (RVd.last || 0) > 2 * 864e5 && free) {
+    const opts = REC.filter(([a, b, c]) => EL[c] && !S.found.includes(c) && !SECRET.includes(c) && !LIVING.has(c) && (cnt(a) || cnt(b)) && EL[a] && EL[b]);
+    if (opts.length) { const [a0, b0, c] = pick(opts), a = cnt(a0) ? a0 : b0, b = a === a0 ? b0 : a0; OF.s = 1; OF.a = a; OF.b = b; OF.c = c; OF.at = now;
+      sGuest("crab", [["g", "Здравей, Октонис. Не идвам да те предизвиквам."], ["g", "Честно казано… скучно ми е сама."], ["o", "Искаш ли да изобретяваме заедно?"], ["g", `Да! Нося ${elN(b).toLowerCase()}. Ти имаш ${elN(a).toLowerCase()}. Заедно ще стане нещо хубаво!`]], "octfriend", { octo: OCTAVIA }); } }
+  if (OF.s === 2 && S.found.includes(OF.c) && free) sGuest("crab", [["g", "Направихме го! Заедно!"], ["o", "Най-хубавото изобретение е с приятел."], ["g", "Значи… приятели?"], ["o", "Приятели!"]], "octfriend", { octo: OCTAVIA });
+  if (OF.s === 2 && !S.found.includes(OF.c) && free && now - (OF.hint || OF.at) > 6 * 3600000) { OF.hint = now; say("", `Октавия чака да смесим ${elN(OF.a).toLowerCase()} и ${elN(OF.b).toLowerCase()}!`, 6000); }
+  if (OF.d && free && Math.random() < 1 / 600) sGuest("crab", [["g", pick(["Минавах наблизо! Нося ти нещо.", "Здрасти, приятелю! Виж какво намерих.", "Октавия на посещение! С подарък, разбира се."])]], "octvisit", { octo: OCTAVIA });
+  // 10. състезание с делфин
+  const DL = sto("dolphin");
+  if (!DL.s && (S.track.play || 0) >= 20 && free) sGuest("fish", [["g", "Ей, пипалестия! Чух, че си бърз."], ["o", "Бърз съм! Особено когато има храна."], ["g", "Обзалагам се, че съм по-бърз! Състезание утре?"], ["o", "Прието! Ще тренирам!"], ["g", "Ела наспан и нахранен. Иначе нямаш шанс!"]], "dolphin", { sea: "dolphin" });
+  if (DL.s >= 1 && !DL.d && DL.day !== today && free && hr >= 9 && hr <= 19) { DL.day = today;
+    const fit = S.energy > 60 && S.hunger < 40 && S.mood > 50, win = fit ? Math.random() < 0.8 : Math.random() < 0.15; DL.res = win ? 1 : 0; S.energy = clamp(S.energy - 10);
+    sGuest("fish", [["g", "Готов ли си? Три, две, едно… плувай!"], ["o", win ? "Ууууу! Пипалата ми летят!" : "Пуф… пуф… чакай ме!"], ["g", win ? "Не мога да повярвам! Ти спечели!" : S.energy <= 60 ? "Спечелих! Беше уморен, личи си." : S.hunger >= 40 ? "Спечелих! С празен корем не се плува." : "Спечелих! Утре пак?"]], "dolphin", { sea: "dolphin" }); }
+}
+function storyGuestDone2(id) {
+  const now = Date.now(), today = new Date().toDateString();
+  if (id === "egg") { const T = sto("egg"); if (T.s === 3) { T.s = 4; T.at = now; log("🐴 От яйцето се излюпи малко морско конче!"); pdiary("От яйцето излезе морско конче. Нарече ме мама. Не го поправих."); }
+    else if (T.s === 4) { T.s = 5; T.d = 1; S.pearls += 15; albumAdd("seahorse"); sGift("seahorsecharm", 1, "Таткото на кончето ти подари люспа!"); pdiary("Таткото на кончето дойде да го вземе. Правилно е. Но ми е малко тъжно. Пазя люспата."); } }
+  if (id === "school") { const T = sto("school"); T.s = (T.s || 0) + 1; if (T.s === 1) T.day = today; if (T.s >= 4) { T.d = 1; S.pearls += 25; sGift("diploma", 1, "Рибките ти дадоха свидетелство за учител!"); pdiary("Бях учител три дни. Рибките не слушаха много, но накрая ми дадоха свидетелство. Гордея се."); } }
+  if (id === "whale") { const T = sto("whale"); if (T.s === 1) T.s = 2; else if (T.s === 3) { T.s = 4; T.d = 1; albumAdd("whale"); sGift("whalesong", 1, "Китът ти подари песента си!"); pdiary("Видях кит. Истински. По-голям от целия риф. Помогнах му да намери малкото си с музика."); } }
+  if (id === "watch") { const T = sto("watch"); T.at = now; if (T.s === 1) T.s = 2; else if (T.s === 2) T.s = 3; else if (T.s === 3 && T.give) { T.s = 4; T.d = 1; S.pearls += 40; sGift("walrusmedal", 1, "Старият морски лъв ти даде медала си и 40 перлинги!"); pdiary("Върнах часовника на стария морски лъв. Плака. После и аз. Честността е хубаво нещо."); } }
+  if (id === "birthday") { const T = sto("birthday"); T.g = (T.g || 0) + 1; sGift(pick(rarePool()), 1, "Подарък за рождения ден!"); }
+  if (id === "winter") { const T = sto("winter"); if (T.fed) { T.s = 4; T.d = 1; S.pearls += 15; albumAdd("penguin");
+      if (!(S.hats || []).includes("beanie")) { S.hats = [...(S.hats || []), "beanie"]; log("🐧 Пингвинът му подари шапка с помпон."); say("", "Шапка с помпон! От пингвина! Ще я пробвам в шкафа.", 6000); } else sGift(pickOther(), 1, "Пингвинът ти остави подарък!");
+      pdiary("Нахраних изгубен пингвин. Подари ми шапка. Зимата е хубава, когато имаш приятели."); } }
+  if (id === "octfriend") { const T = sto("octfriend"); if (T.s === 1) { T.s = 2; T.at = now; addMat(T.b); flyToChest(T.b, W * 0.6, H * 0.5); S.future = [...(S.future || []), { a: T.a, b: T.b, src: "Октавия" }].slice(-30); }
+    else if (T.s === 2 && S.found.includes(T.c)) { T.s = 3; T.d = 1; sGift("friendbracelet", 1, "Октавия ти подари гривна на приятелството!"); pdiary("Октавия вече не ми е съперница. Приятелка ми е. Изобретихме нещо заедно."); } }
+  if (id === "octvisit") sGift(pickOther(), 1, "Подарък от Октавия!");
+  if (id === "dolphin") { const T = sto("dolphin"); if (!T.s) { T.s = 1; T.day = today; T.w = 0; }
+    else if (T.res) { T.res = 0; T.w = (T.w || 0) + 1; T.s = 2; if (T.w >= 2) { T.s = 3; T.d = 1; S.pearls += 20; albumAdd("dolphin"); sGift("racemedal", 1, "Спечели състезанието с делфина!"); pdiary("Победих делфин в плуване! Два пъти! Тренировката и закуската помогнаха."); } } }
+  if (id === "books") { const T = sto("books"); T.s = 1; T.day = today; S.bookIn = [...new Set([...(S.bookIn || []), ...pickN(NEW_BOOK_IDS, 3)])]; log("📚 Библиотекарката донесе нови книги в книжарницата."); }
+  if (id === "order" && S.order) { const k = S.order.k; S.order = null; sGift(k, 1, "Щипко донесе поръчката!"); }
+  if (id === "orderun") unlockAct("order", "Щипко каза, че мога да му поръчвам неща, които ми липсват! Виж при него.", "Ново: поръчки при Щипко.");
+}
+function storyLetterRead2(id) {
+  if (id === "storm") { const T = sto("storm"); if (T.s === 2) { T.s = 3; T.at = Date.now(); } else if (T.s === 6) { T.s = 7; T.d = 1; S.pearls += 30; sGift("coconut", 2, "Боби изпрати кокосови орехи и 30 перлинги от острова!"); pdiary("Моряк Боби ми писа пак. Мечето остава при мен. Имам приятел на остров."); } }
+}
+// риболов с магнитната въдица
+let fishing = null, hideK = null, gardenHits = [];
+function startFish() {
+  if (S.asleep) return say("", "Шшш… спи.");
+  if (working || reading || deskMove || fishing || hideK) return toast("Сега е зает. После.");
+  if (!(cnt("magrod") || placed("magrod"))) return say("", "Къде ми е магнитната въдица? Без нея не става.");
+  const today = new Date().toDateString(); if (S.fishDay !== today) { S.fishDay = today; S.fishN = 0; }
+  if (S.fishN >= 6) return say("", "Стига риболов за днес. Магнитът се умори.");
+  const p = performance.now(), R = rockGeom(); fishing = { t0: p, x: rnd(W * 0.22, Math.max(W * 0.3, R.cx - R.rw * 0.55)), bite: p + rnd(3500, 9000), win: 1800 };
+  hideUntil = 0; say("", pick(["Хвърлям въдицата! Като клъвне, докосни бързо!", "Риболов! Чакаме да клъвне… После бързо докосни!"]), 4000);
+}
+function fishEnd(ok) {
+  const f = fishing; fishing = null; if (!f) return;
+  S.fishN = (S.fishN || 0) + 1; S.track.fish = (S.track.fish || 0) + 1; dirty = true;
+  if (!ok) { save(); return say("", pick(["Избяга! Следващия път.", "Ех, изпуснах го. Магнитът беше бавен.", "Нищо… само пясък."])); }
+  const r = Math.random();
+  if (r < 0.12) { const n = 3 + Math.floor(Math.random() * 6); S.pearls += n; log(`🎣 Хвана ${n} перлинга с въдицата.`); save(); render(); return say("", `Перлинги! ${n} броя! Морето ми плати.`); }
+  const k = r < 0.32 ? pick(FLOOR.junk) : r < 0.42 ? pick(rarePool()) : pickOther();
+  addMat(k); flyToChest(k, f.x, H * 0.86); log(`🎣 Хвана с въдицата: ${elN(k).toLowerCase()}.`); save(); render();
+  say("", r < 0.32 ? `${elN(k)}… Е, и това е улов.` : r < 0.42 ? `${elN(k)}! Рядко нещо! Голям улов!` : `Хванах ${elN(k).toLowerCase()}!`);
+}
+// Октонис крие нещо, а Тошик търси
+function startHideK() {
+  if (S.asleep) return say("", "Шшш… спи.");
+  if (working || reading || deskMove || fishing || hideK) return toast("Сега е зает. После.");
+  if (S.hideKAt && Date.now() - S.hideKAt < 5 * MIN) return say("", "Чакай малко, още измислям ново скривалище.");
+  const R = rockGeom(), fy = H * 0.88 + 4, left = W * 0.3, right = Math.max(left + 60, R.cx - R.rw * 0.5 - 20);
+  const spots = [{ n: "в сандъка", x: chestBox ? chestBox.x : W * 0.12, y: chestBox ? chestBox.y : fy, r: chestBox ? chestBox.r : 40 },
+    { n: "зад камъка", x: R.cx, y: R.base - R.rh * 0.45, r: R.rw * 0.35 },
+    { n: "в пясъка ей там", x: left + (right - left) * rnd(0, 0.25), y: fy, r: 28, mound: 1 },
+    { n: "в пясъка ей там", x: left + (right - left) * rnd(0.75, 1), y: fy, r: 28, mound: 1 }];
+  hideK = { at: performance.now(), spots, k: pickOther(), ans: Math.floor(Math.random() * spots.length), tries: 0, ready: false };
+  S.hideKAt = Date.now(); dirty = true; hideUntil = 0;
+  say("", "Затвори очи! Броя до три и скривам нещо!", 3500);
+  setTimeout(() => { if (hideK) { hideK.ready = true; say("", "Готово! Къде съм го скрил? В сандъка, зад камъка или в някое хълмче?", 7000); } }, 3600);
+}
+function hideKTap(x, y) {
+  const H2 = hideK; if (!H2.ready) return true;
+  let best = -1, bd = 1e9; H2.spots.forEach((sp, i) => { const d = Math.hypot(x - sp.x, y - sp.y); if (d < sp.r * 1.3 && d < bd) { bd = d; best = i; } });
+  if (best < 0) return false;
+  if (best === H2.ans) { hideK = null; addMat(H2.k); S.pearls += 2; flyToChest(H2.k, x, y); S.track.hideK = (S.track.hideK || 0) + 1; S.mood = clamp(S.mood + 6); dirty = true;
+    log(`🙈 Намери скритото: ${elN(H2.k).toLowerCase()}.`); save(); render(); say("", pick(["Намери го! Как успя?! Задръж го, твое е.", "Браво! Беше там! Вземи го.", "Уф, позна! Следващия път ще го скрия по-добре."]), 5000); return true; }
+  H2.tries++;
+  if (H2.tries >= 3) { hideK = null; say("", `Беше ${H2.spots[H2.ans].n}! Хи-хи, този път аз спечелих.`, 6000); return true; }
+  const a = H2.spots[H2.ans], d = Math.hypot(H2.spots[best].x - a.x, H2.spots[best].y - a.y);
+  say("", d < W * 0.3 ? pick(["Топло! Много топло!", "Близо си!"]) : pick(["Студено! Брр!", "Леденостудено!"]), 3000); return true;
+}
+function actTap(x, y) {
+  if (fishing) { const p = performance.now(); if (p >= fishing.bite && p <= fishing.bite + fishing.win) fishEnd(true); else if (p < fishing.bite) say("", pick(["Още не! Чакай да клъвне.", "Шшт! Ще изплашиш улова."]), 2000); return true; }
+  if (hideK) return hideKTap(x, y);
+  return false;
+}
+// градинката на камъка
+const PLANT = { weed: [3, 3], seagrass: [4, 3], kelp: [6, 3], coral: [8, 2] };          // часове, колко дава
+function gardenTick(now) {
+  if (!S.garden) return;
+  for (const pl of S.garden) { if (!pl) continue; const dt = Math.max(0, now - (pl.last || now)); pl.last = now; if (!pl.snail && pl.done < pl.need) { pl.done += dt; if (Math.random() < 1 / 240) pl.snail = 1; } }
+}
+function gardenHtml(head) {
+  S.garden = S.garden || [null, null, null];
+  const seeds = Object.keys(PLANT).filter(k => cnt(k));
+  return head("Градинка") + `<div class="sub">Посади нещо в гърнетата на камъка. Махай охлювчетата, за да расте.</div><div class="cab">` + S.garden.map((pl, i) => {
+    if (!pl) return `<div class="gd zero"><span>${elI("claypot")}</span><b>Празно гърне</b>${role !== "keeper" ? "" : seeds.length ? seeds.map(k => `<button class="tg gpl" data-i="${i}" data-k="${k}">Посади ${esc(elN(k).toLowerCase())}</button>`).join("") : `<small>Трябват водорасли, морска трева, ламинария или корал.</small>`}</div>`;
+    const pc = Math.min(100, Math.round(pl.done / pl.need * 100));
+    return `<div class="gd${pc >= 100 ? " on" : ""}"><span>${elI(pl.k)}</span><b>${esc(elN(pl.k))}</b><small>${pc >= 100 ? "Узря!" : pl.snail ? "Охлювче яде листата!" : "Расте: " + pc + "%"}</small>${role !== "keeper" ? "" : pc >= 100 ? `<button class="tg gha" data-i="${i}">Обери</button>` : pl.snail ? `<button class="tg gsn" data-i="${i}">Махни охлювчето</button>` : ""}</div>`; }).join("") + `</div>`;
+}
+function gardenDo(act, i, k) {
+  const G = S.garden; if (role !== "keeper" || !G) return;
+  if (act === "plant" && !G[i] && cnt(k)) { takeMat(k); G[i] = { k, need: PLANT[k][0] * 3600000, done: 0, last: Date.now() }; say("", `Посадих ${elN(k).toLowerCase()}. Расти, расти!`); log(`🌱 Посади ${elN(k).toLowerCase()} в градинката.`); }
+  if (act === "snail" && G[i]) { G[i].snail = 0; G[i].last = Date.now(); say("", pick(["Хайде, охлювче, вкъщи!", "Махнах охлювчето. Листата са спасени."])); }
+  if (act === "harvest" && G[i] && G[i].done >= G[i].need) { const pl = G[i]; G[i] = null; const n = PLANT[pl.k][1]; for (let j = 0; j < n; j++) addMat(pl.k); let extra = "";
+    if (Math.random() < 0.25) { const b = pick(["pearl", "shell", "seaglass"]); addMat(b); extra = ` И ${elN(b).toLowerCase()}!`; }
+    say("", `Обрах ${n} × ${elN(pl.k).toLowerCase()}!${extra}`); log(`🌱 Обра ${elN(pl.k).toLowerCase()} от градинката.`); S.track.harvest = (S.track.harvest || 0) + 1; }
+  dirty = true; save(); render(); fillSheet("garden");
+}
+// поръчка при Щипко
+function orderHtml() {
+  if (!actOn("order")) return "";
+  if (S.order) return `<div class="sub grp">Поръчка</div><div class="sub">Поръчано: ${elI(S.order.k)} <b>${esc(elN(S.order.k))}</b>. Щипко ще го донесе с новата стока.</div>`;
+  const { win } = shopStock(), r = shopRand(win * 31 + 7), w = {}; for (const k of GEN.OTHER) w[k] = (w[k] || 0) + 1;
+  const pool = Object.keys(w).filter(k => !LIVING.has(k) && k !== "octokid" && EL[k] && !cnt(k)).sort((a, b) => w[a] - w[b]).slice(0, 14), list = [];
+  while (list.length < 6 && pool.length) list.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  if (!list.length) return "";
+  return `<div class="sub grp">Поръчка: кажи му какво ти липсва</div><div class="cab">` + list.map(k => { const pr = Math.max(30, EL[k][4] * 7);
+    return `<div class="gd"><span>${elI(k)}</span><b>${esc(elN(k))}</b><small class="rc">◉ ${pr}</small>${role === "keeper" ? `<button class="tg ordk" data-k="${k}" data-p="${pr}" ${S.pearls < pr ? "disabled" : ""}>Поръчай</button>` : ""}</div>`; }).join("") + `</div>`;
+}
+function shopOrder(k, pr) { if (S.order || S.pearls < pr || role !== "keeper") return; S.pearls -= pr; S.order = { k, win: shopStock().win }; log(`🦀 Поръча при Щипко: ${elN(k).toLowerCase()}.`); dirty = true; save(); fillSheet("shop"); }
+// рисуване: зима, буря, рожден ден, градинка, риболов, криеница
+function drawActs(t, s) {
+  const p = performance.now(), now = Date.now(), R = rockGeom(), fy = H * 0.88 + 4, mon = new Date().getMonth();
+  if (S.sto && S.sto.winter && S.sto.winter.s && (mon === 11 || mon <= 1)) { g.save(); g.fillStyle = "rgba(255,255,255,.7)";
+    for (let i = 0; i < 18; i++) { const x = ((i * 97 + t * 8) % W + W) % W + Math.sin(t * 0.6 + i) * 12, y = (i * 53 + t * (14 + i % 5)) % (H * 0.75); g.beginPath(); g.arc(x, y, 1.5 + i % 3, 0, 7); g.fill(); } g.restore(); }
+  if (S.stormUntil && now < S.stormUntil) { g.save(); g.fillStyle = "rgba(20,30,60,.28)"; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(200,220,255,.35)"; g.lineWidth = 2;
+    for (let i = 0; i < 14; i++) { const x = (i * 71 + t * 120) % W, y = (i * 37 + t * 300) % (H * 0.6); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + 22); g.stroke(); } g.restore(); }
+  if (S.sto && S.sto.birthday && S.sto.birthday.day === new Date().toDateString()) { const cols = ["#ff6b81", "#ffd166", "#7cc8f2"];
+    for (let i = 0; i < 3; i++) { const bx = R.cx - R.rw * 0.2 + i * R.rw * 0.2, by = R.top - 70 * s - (i % 2) * 14 + Math.sin(t * 1.5 + i) * 5;
+      g.save(); g.strokeStyle = "#2b2a33"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, by + 18 * s + 7); g.lineTo(R.cx - R.rw * 0.05 + (i - 1) * 6, R.top + 8); g.stroke();
+      g.fillStyle = cols[i]; g.beginPath(); g.ellipse(bx, by, 15 * s + 6, 19 * s + 7, 0, 0, 7); g.fill(); g.lineWidth = 2.5; g.stroke(); g.restore(); } }
+  gardenHits = [];
+  if (actOn("garden") && S.garden) S.garden.forEach((pl, i) => { const x = R.cx - R.rw * 0.24 + i * R.rw * 0.22, z = Math.max(32, 50 * s), y = R.top + z * 0.3;
+    paintEl(g, "claypot", x, y, z); gardenHits.push({ x, y: y - z * 0.3, r: z * 0.8 }); if (!pl) return; const pc = Math.min(1, pl.done / pl.need);
+    paintEl(g, pl.k, x, y - z * (0.3 + pc * 0.35), z * (0.35 + pc * 0.7));
+    if (pl.snail) drawCreature("snail", x + z * 0.32, y - z * 0.15, z / 170, t);
+    if (pc >= 1) { g.fillStyle = "rgba(255,240,150,.95)"; g.beginPath(); g.arc(x + Math.sin(t * 3 + i) * z * 0.4, y - z * 1.05, 2.5, 0, 7); g.fill(); } });
+  if (fishing) { const f = fishing, bite = p >= f.bite, wig = bite ? Math.sin(p / 40) * 6 : Math.sin(p / 400) * 2;
+    g.save(); g.strokeStyle = "rgba(245,245,245,.9)"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(oct.x, oct.cy); g.quadraticCurveTo((oct.x + f.x) / 2, oct.cy - 40, f.x + wig, fy - 20); g.stroke(); g.restore();
+    paintEl(g, "magnet", f.x + wig, fy - 12, Math.max(24, 36 * s));
+    if (bite) { g.save(); g.font = `900 ${Math.round(Math.max(30, 44 * s))}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffd166"; g.strokeStyle = "#2b2a33"; g.lineWidth = 5; g.strokeText("!", f.x, fy - 58); g.fillText("!", f.x, fy - 58); g.restore(); }
+    if (p > f.bite + f.win) fishEnd(false); }
+  if (hideK) { if (!hideK.ready) { g.fillStyle = "rgba(0,0,20,.5)"; g.fillRect(0, 0, W, H); }
+    else for (const sp of hideK.spots) if (sp.mound) { g.save(); g.fillStyle = "#d9c08a"; g.strokeStyle = "#2b2a33"; g.lineWidth = 2.5; g.beginPath(); g.ellipse(sp.x, sp.y, sp.r, sp.r * 0.5, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+    if (hideK && p - hideK.at > 90000) { hideK = null; say("", "Отказа ли се? Беше лесно! Друг път."); } }
 }
 // ---------- Менюто на камъка ----------
 function rockMenu() {
@@ -5990,6 +6271,7 @@ function loop() {
   drawTable(s, ground + 4);
   if (hidden()) drawRock(t);
   drawGuest(t, s);
+  if (S) drawActs(t, s);
   if (S) drawGhost(t, s);
   if (S && ghost.on) drawRockFx(t);
   if (S && S.sto) drawReef(t);
@@ -6035,6 +6317,7 @@ cv.addEventListener("pointerdown", ev => {
   const x = ev.clientX, y = ev.clientY;
   if (babyInput("down", x, y)) { closeRing(); return; }
   if (krillTap(x, y)) return;
+  if (actTap(x, y)) { closeRing(); return; }
   if (ghost.on && Math.hypot(x - ghost.x, y - ghost.y) < Math.max(60, oct.r * 0.5) && performance.now() - flashAt > 1500) {   // снимка на духа
     closeRing(); snapId("ghostfish"); ghost.last = { x: pick(["Мислиш, че ще ме хванеш на снимка?… Хи-хи-хи…", "Светкавица… Духовете не излизат на снимки… обикновено…", "Бууу! Сега съм в албума ти завинаги…"]), at: performance.now() }; return; }
   if (vis && vis.hit && Math.hypot(x - vis.hit.x, y - vis.hit.y) < vis.hit.r && performance.now() - flashAt > 1500) { closeRing(); return snapVis(); }
@@ -6060,6 +6343,7 @@ cv.addEventListener("pointerdown", ev => {
       if (kind !== "ok") guest.end = Math.min(guest.end, performance.now() + 2200); return; }
     guest.line = { x: pick(["Ей! Не пипай!", "Здрасти!", "Само минавам.", "Хи-хи!"]), at: performance.now() }; return; }
   if (angler && angler.hit && Math.hypot(x - angler.hit.x, y - angler.hit.y) < angler.hit.r && performance.now() - flashAt > 1500) { closeRing(); return snapId("g_angler"); }
+  if (gardenHits.some(h => Math.hypot(x - h.x, y - h.y) < h.r)) return openSheet("garden");
   if (onRock(x, y) && !onOcto(x, y)) { closeRing(); return rockMenu(); }
   if (!onOcto(x, y)) return;
   drag = { id: ev.pointerId, sx: x, sy: y, dx: oct.px - x, dy: oct.py - y, moved: false };
